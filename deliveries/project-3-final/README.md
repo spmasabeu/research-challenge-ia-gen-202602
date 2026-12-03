@@ -11,7 +11,7 @@ El paper usa el estilo original nips01e.sty del [ZIP del curso](../archivo/proje
 
 ## Auditoría humana
 
-Revisar las copias en [audit-reviewed](../../data/units/project-e3/peteroa-v1/audit-reviewed/). Propuesta para cuatro revisores: una persona toma control y DPO (36 + 8), otra GRPO (36), otra SFT (34) y otra el híbrido (34). Trabajar con un único editor por archivo. La [muestra original](../../data/units/project-e3/peteroa-v1/audit/) permite comprobar que se preservan enunciado, respuesta y selección. Desde la raíz, sustituir el identificador y los nombres de método por los asignados:
+Cada revisor completa su archivo en [revision-equipo](../../data/units/project-e3/peteroa-v1/revision-equipo/). Fernando tiene 49 respuestas, Benjamín 49 y Rodrigo 50. Cada archivo incluye las cinco estrategias. Para consolidar, trasladar únicamente los campos `auditor`, `reviewer_type`, `judgment` y `reason` a la ficha con la misma estrategia e identificador en [audit-reviewed](../../data/units/project-e3/peteroa-v1/audit-reviewed/), que alimenta las tablas. Verificar que las 148 fichas coinciden una a una antes de regenerar los resultados. La [muestra original](../../data/units/project-e3/peteroa-v1/audit/) permite comprobar que se preservan enunciado, respuesta y selección. Desde la raíz, sustituir el identificador y los nombres de método por los asignados:
 
 ```bash
 rtk proxy .venv/bin/python scripts/audit_review_server.py control dpo \
