@@ -27,8 +27,8 @@ literate={ó}{{\'{o}}}1 {ú}{{\'{u}}}1 {ñ}{{\~{n}}}1}
 \textbf{Resumen.}
 Cuando el tiempo de entrenamiento es limitado, cada minuto dedicado a imitar
 soluciones resueltas deja un minuto menos para aprender de los intentos del propio
-modelo. Estudiamos cómo influye esa decisión en Qwen3-1.7B al resolver problemas
-de física en español. Comparamos cinco estrategias en 120 problemas de prueba,
+modelo. Para estudiar cómo influye esa decisión en Qwen3-1.7B al resolver problemas
+de física en español, comparamos cinco estrategias en 120 problemas de prueba,
 cada uno con tres variantes, y asignamos a cada estrategia entrenada veinte
 minutos en una GPU H100. Dedicar los primeros cinco minutos al ajuste supervisado
 (SFT) y el tiempo restante al aprendizaje por refuerzo con GRPO elevó el
@@ -44,15 +44,15 @@ el 2,01\,\% al generar soluciones para los problemas de prueba.
 \end{minipage}\end{center}\medskip}]
 
 \section{Introducción}
-Para expresar 79,2 km/h en m/s hay que reconocer qué factores de conversión
-usar y cómo se cancelan las unidades. Aunque un modelo puede explicar ese
-procedimiento de muchas maneras, el resultado esperado, 22 m/s, es fácil de
-comprobar. Esta propiedad permite entrenarlo de dos maneras distintas. Con
-ajuste supervisado (SFT), el modelo aprende a reproducir soluciones que
-muestran los pasos del cálculo. Con aprendizaje por refuerzo, ensaya sus
-propias soluciones y recibe una recompensa por el resultado. El método
-GRPO (\textit{Group Relative Policy Optimization}) aprovecha las diferencias
-de recompensa entre varios intentos de resolver el mismo enunciado~\cite{grpo}.
+Expresar 79,2 km/h en m/s exige elegir los factores de conversión y aplicarlos de
+modo que las unidades se cancelen. Aunque el procedimiento admite distintas
+explicaciones, todas deben conducir a 22 m/s, lo que nos permite enseñar la misma
+operación de dos maneras. Con ajuste supervisado (SFT), el modelo aprende de
+demostraciones que detallan los pasos del cálculo, mientras que con aprendizaje por
+refuerzo ensaya soluciones propias y recibe una recompensa según el resultado. En
+particular, GRPO (\textit{Group Relative Policy Optimization}) utiliza las
+diferencias de recompensa entre varios intentos de resolver el mismo enunciado para
+orientar el ajuste~\cite{grpo}.
 
 Una demostración puede orientar al modelo cuando sus primeros intentos fallan
 por igual y la recompensa apenas le permite distinguir entre ellos. Sin
@@ -67,50 +67,49 @@ completan la comparación y permiten situar la ganancia del híbrido frente
 a otras formas de aprovechar las mismas tareas.
 
 \section{Trabajos relacionados}
-DeepSeek-R1-Zero mostró que el refuerzo desde el modelo inicial podía
-producir conductas de razonamiento. Al desarrollar DeepSeek-R1, sus autores
-introdujeron un arranque supervisado con demostraciones antes del primer
-ciclo de refuerzo y añadieron etapas de ajuste posteriores~\cite{r1}.
-Chu et al.~\cite{chu} ayudan a entender por qué combinar las dos señales.
-En juegos aritméticos y tareas de navegación visual, observaron que SFT
-facilitaba aprender el formato de respuesta, mientras que el refuerzo
-favorecía la generalización al cambiar las condiciones de la tarea. En
-nuestro caso, los problemas de prueba son nuevos, pero pertenecen a las
-mismas familias que los de entrenamiento. Lo que medimos es cuánto rinde
-el arranque supervisado cuando su costo reduce el tiempo disponible para GRPO.
+DeepSeek-R1-Zero mostró que el refuerzo podía producir conductas de razonamiento
+desde el modelo inicial, aunque sus autores optaron por incorporar demostraciones
+antes del primer ciclo de refuerzo y añadir etapas posteriores de ajuste al
+desarrollar DeepSeek-R1~\cite{r1}. Una posible razón para combinar ambas señales se
+desprende de los experimentos de Chu et al.~\cite{chu} en juegos aritméticos y
+tareas de navegación visual, donde SFT facilitó el aprendizaje del formato de
+respuesta y el refuerzo favoreció la generalización al cambiar las condiciones de la
+tarea. En nuestro estudio, los problemas de prueba pertenecen a las mismas familias
+que los de entrenamiento, lo que permite examinar cuánto aporta esa combinación al
+resolver problemas nuevos cuando el tiempo dedicado a las demostraciones se
+descuenta del disponible para GRPO.
 
-El número de oportunidades que se da al modelo también condiciona la
-comparación. Yue et al.~\cite{yue} observaron que la ventaja del refuerzo
-en un intento podía cambiar al generar muchas respuestas por problema.
-Por eso distinguimos dos preguntas prácticas. ¿Con qué frecuencia acierta
-un modelo al primer intento y qué proporción de problemas cabe esperar
-que resuelva si se le permiten tres? Medir ambas permite reconocer una
-mejora en la regularidad de las respuestas aun cuando el conjunto de
-problemas que el modelo logra resolver cambie poco.
+La comparación depende también de cuántas oportunidades tenga el modelo para
+resolver un problema, pues, como observaron Yue et al.~\cite{yue}, una ventaja del
+refuerzo en el primer intento puede cambiar al generar muchas respuestas. Por ello
+medimos tanto la frecuencia con que el modelo acierta en un intento como la
+proporción de problemas que cabe esperar que resuelva en tres. Si aumenta la primera
+y apenas cambia la segunda, la mejora consiste principalmente en acertar con mayor
+regularidad en problemas que el modelo ya podía resolver.
 
 \section{Diseño experimental}
 \subsection{Problemas y demostraciones}
-Construimos un generador de problemas de velocidad, energía cinética,
-luminosidad, densidad, presión y voltaje para estudiar cómo cambia el
-desempeño al exigir más conversiones de unidades. En las seis familias,
-el enunciado proporciona las magnitudes, la fórmula y las equivalencias
-necesarias para obtener el resultado en la unidad solicitada. Según la
-estructura del problema, basta con aplicar la fórmula o es preciso sumar
-primero dos cantidades. A partir de esa misma situación física, cambiamos
-las unidades de los datos o del resultado para obtener tres niveles de
-dificultad. El fácil permite operar con los datos tal como se presentan,
-el medio requiere una conversión y el difícil, dos o tres.
+Para estudiar cómo influye el número de conversiones en la resolución de un
+problema, construimos un generador de problemas de velocidad, energía
+cinética, luminosidad, densidad, presión y voltaje. En cada familia, el enunciado
+proporciona los datos, la fórmula y las equivalencias de unidades, de modo que quien
+lo resuelve puede aplicar la fórmula directamente o, si el problema reúne dos
+contribuciones, sumar primero las cantidades correspondientes. Sobre esa misma
+situación física variamos las unidades de los datos o del resultado para graduar la
+dificultad, desde un nivel fácil en el que se puede operar con las magnitudes tal
+como se presentan, pasando por uno intermedio que exige una conversión, hasta uno
+difícil que requiere dos o tres.
 
-Un problema de densidad ilustra qué comparten esas variantes. En la versión
-fácil se pide la densidad de 39,6 kg que ocupan 0,55 m$^3$. En la
-intermedia se expresa la masa en gramos y, en la difícil, se da además el
-volumen en litros y se solicita el resultado en g/cm$^3$. Como las tres
-describen la misma masa y el mismo volumen, mostrar una de ellas durante el
-entrenamiento revelaría parte de la solución de las otras. Para evitarlo,
-dividimos los datos por problema físico y mantuvimos juntas sus tres
-variantes. Así, los 600 problemas reservados para entrenamiento dieron lugar
-a 1.800 enunciados y los 120 que asignamos a cada uno de los conjuntos de
-validación y prueba produjeron 360 enunciados por conjunto
+Consideremos, por ejemplo, una masa de 39,6 kg que ocupa un volumen de 0,55 m$^3$.
+Mientras que en la variante fácil basta con dividir ambas magnitudes para obtener la
+densidad en kg/m$^3$, en la intermedia la masa viene dada en gramos y en la difícil
+cambia también la unidad del volumen, expresado en litros, así como la de la
+densidad solicitada, que debe darse en g/cm$^3$. Precisamente porque las tres
+variantes describen el mismo cuerpo, las mantuvimos juntas al dividir los datos, de
+modo que el modelo nunca encontrara en la prueba otra versión de un problema visto
+durante el entrenamiento. Así obtuvimos 1.800 enunciados a partir de los 600
+problemas físicos de entrenamiento y 360 enunciados en cada uno de los conjuntos de
+validación y prueba, con 120 problemas físicos por conjunto
 (figura~\ref{fig:flujo}).
 
 \begin{figure}[htbp]
@@ -137,18 +136,16 @@ estrategias, incluido el modelo base, resuelven la misma prueba con
 el mismo verificador.}\label{fig:flujo}
 \end{figure}
 
-Para obtener ejemplos resueltos partimos exclusivamente de los enunciados
-de entrenamiento. La primera versión del entorno reunía 90 tareas de tres
-familias y había aportado 121 demostraciones y 35 pares de preferencias.
-Al ampliar el entorno a seis familias, usamos Qwen3-8B como \emph{modelo
-generador de las demostraciones} y le pedimos cuatro soluciones candidatas
-por enunciado. Tras verificar los resultados, eliminar duplicados y filtrar
-las candidatas, conservamos 3.362 soluciones de 1.123 tareas para SFT.
-La figura~\ref{fig:ejemplo} reproduce la demostración que se usó para la
-variante fácil del problema de densidad. Para DPO emparejamos una solución
-aceptada de Qwen3-8B con una respuesta al mismo enunciado que contenía un
-error numérico. Obtuvimos así 769 pares de 526 tareas. De las respuestas
-rechazadas, 330 procedían de Qwen3-8B y 439 del propio Qwen3-1.7B.
+La primera versión del entorno, con 90 tareas de tres familias, había aportado 121
+demostraciones y 35 pares de preferencias. Al ampliarlo a seis familias, pedimos a
+Qwen3-8B, el \emph{modelo generador de las demostraciones}, cuatro soluciones
+candidatas por enunciado, siempre sobre la partición de entrenamiento. De las
+candidatas verificadas, deduplicadas y filtradas conservamos para SFT 3.362
+soluciones de 1.123 tareas, entre ellas la del problema de densidad que se reproduce
+en la figura~\ref{fig:ejemplo}. Para DPO aprovechamos además los errores numéricos,
+emparejando cada respuesta rechazada con una solución aceptada de Qwen3-8B al mismo
+enunciado. Reunimos así 769 pares de 526 tareas, con 330 respuestas rechazadas
+procedentes de Qwen3-8B y 439 del propio Qwen3-1.7B.
 
 \begin{figure}[htbp]
 \small
@@ -180,14 +177,14 @@ son el Qwen3-1.7B original, cuya puntuación obtenemos al desactivar el
 adaptador. Para este ajuste usamos la pérdida sigmoide con $\beta=0{,}1$ y
 el optimizador AdamW con tasa constante de $5\times10^{-5}$.
 
-Elegimos el tiempo de ajuste en una misma GPU como presupuesto común porque
-los pasos de los métodos tienen costos muy distintos. En la RTX 3050 del
-desarrollo, un paso de SFT tomó 4,2 s y uno de GRPO, 39,5 s. Fijamos allí
-un límite de 1.200 s que permitía prever unas treinta actualizaciones de
-GRPO directo y guardar al menos tres estados intermedios. Al disponer de
-una H100 en Peteroa, mantuvimos los veinte minutos y establecimos, antes
-de evaluar la prueba, que el experimento completo en esa GPU sería la
-comparación principal si terminaba a tiempo.
+Como los pasos de SFT y GRPO tienen costos distintos, definimos el presupuesto común
+por el tiempo de ajuste en una misma GPU. En la RTX 3050 que usamos durante el
+desarrollo, cada paso de SFT tomó 4,2 s frente a los 39,5 s de GRPO, de manera que
+un límite de 1.200 s permitía prever unas treinta actualizaciones de GRPO directo y
+guardar al menos tres estados intermedios. Cuando dispusimos de una H100 en Peteroa,
+conservamos ese límite de veinte minutos y acordamos, antes de evaluar la prueba,
+que la ejecución en esa GPU sería la comparación principal si completaba el
+protocolo a tiempo.
 
 Llevamos a Peteroa las mismas particiones de datos, las demostraciones, los
 pares de preferencias y el verificador preparados durante el desarrollo.
@@ -247,15 +244,15 @@ intervalo de una diferencia refleja la variación entre problemas bajo la
 semilla de entrenamiento utilizada.
 
 \section{Calibración de la recompensa}
-La conversión de 79,2 km/h a 22 m/s ilustra una dificultad que detectamos en
-el desarrollo. El primer verificador aceptaba cualquiera de las dos
-expresiones como físicamente equivalente, de modo que se podía obtener la
-recompensa devolviendo el dato inicial. Para cerrar esa vía exigimos la unidad solicitada. Al revisar las respuestas
-observamos además que, en ocasiones, el modelo copiaba literalmente el
-marcador de unidad del ejemplo incluido en la instrucción. Lo sustituimos por la
-unidad concreta y especificamos el uso del punto decimal. Con los mismos
-pesos y las mismas 36 tareas, el cambio de instrucción elevó de 25 a 36 el
-número de respuestas interpretables y de 14 a 26 el de aciertos.
+Al calibrar la recompensa advertimos que el primer verificador aceptaba 79,2 km/h
+como respuesta a una conversión cuyo resultado debía expresarse en m/s. Como ambas
+cantidades representan la misma velocidad, el modelo podía obtener la recompensa con
+solo devolver el dato inicial, por lo que modificamos el criterio de aceptación para
+exigir la unidad solicitada. Al revisar las respuestas observamos además que el
+modelo a veces copiaba literalmente el marcador de unidad del ejemplo, lo que nos
+llevó a sustituirlo por la unidad concreta y a pedir el uso del punto decimal. Con
+ese cambio de instrucción, los mismos pesos y las mismas 36 tareas de calibración,
+las respuestas interpretables pasaron de 25 a 36 y los aciertos, de 14 a 26.
 
 Comprobamos también dónde quedaban los límites de aceptación. Para una
 referencia de 22 m/s, el verificador aceptó 22,21 m/s y rechazó 22,23 m/s,
@@ -308,23 +305,21 @@ híbrido.}\label{tab:principal}
 También cabe preguntar si habría sido preferible seguir aprendiendo de
 las demostraciones durante los veinte minutos. En un
 intento, la diferencia a favor del híbrido fue de 1,74 puntos, con un IC
-que abarca desde $-0{,}21$ hasta 3,54. El intervalo admite incluso una pequeña ventaja de SFT.
-Al permitir tres intentos se aprecia una diferencia más clara. El híbrido
+que abarca desde $-0{,}21$ hasta 3,54 y que, por tanto, admite también una pequeña ventaja de SFT.
+Al permitir tres intentos, el híbrido
 alcanzó un pass@3 de 87,19\,\% frente al 82,96\,\% de SFT, una ventaja de
 4,23 puntos (IC de 2,51 a 5,90). La prueba complementaria en la RTX
 también favoreció al híbrido frente a GRPO directo, aunque el mayor pass@1 en esa GPU
 correspondió a SFT (anexo~\ref{sec:rtx}).
 
 \subsection{Dónde se concentran los aciertos adicionales}
-El híbrido obtuvo 207 aciertos más que GRPO directo sobre 2.880 respuestas
-por estrategia. Esa diferencia se explica en parte por la mayor precisión
-de los valores generados, pues los errores numéricos bajaron de 824 a 652,
-y en parte por la reducción de las respuestas que el verificador no pudo
-interpretar, que pasaron de 54 a 19. El desglose por nivel muestra dónde
-se produjo la mejora. En los problemas difíciles, que requieren dos o tres
-conversiones, el híbrido sumó 201 aciertos adicionales. Los 24 que ganó en el nivel fácil y los 18 que perdió en el intermedio
-dejan un saldo de apenas seis aciertos entre ambos niveles
-(tabla~\ref{tab:niveles}).
+De las 2.880 respuestas que generó cada estrategia, el híbrido acertó en 207 más que
+GRPO directo, tanto porque cometió menos errores numéricos (652 frente a 824) como
+porque produjo menos respuestas que el verificador no pudo interpretar (19 frente a
+54). Al desglosar esa ganancia por dificultad, se observa que 201 aciertos
+adicionales correspondieron a problemas que exigían dos o tres conversiones,
+mientras que los 24 ganados en el nivel fácil y los 18 perdidos en el intermedio
+aportaron en conjunto apenas seis (tabla~\ref{tab:niveles}).
 
 \begin{table}[htbp]
 \caption{Pass@1/pass@3 por dificultad en la prueba de Peteroa. Los
@@ -352,7 +347,7 @@ reservaba aproximadamente un cuarto del tiempo para SFT. Para examinar
 cuánto dependía el resultado de esa decisión, evaluamos en validación un
 segundo reparto que dedicaba la mitad del tiempo a las demostraciones.
 En ambos casos medimos el modelo justo antes de iniciar GRPO y al
-completarlo. Esta doble medición permite distinguir el desempeño que ya
+completarlo, lo que permite distinguir el desempeño que ya
 aportaba el ajuste supervisado del cambio observado tras la práctica
 con refuerzo (tabla~\ref{tab:reparto}).
 
@@ -387,16 +382,15 @@ solicitada y el verificador pudo leer el valor en todos los casos. De
 hecho, 2.865 de las 2.880 respuestas consistieron únicamente en un objeto
 JSON con el valor y la unidad, y la longitud mediana fue de 20 tokens.
 
-Para entender cómo pudo ocurrir esto, examinamos qué premia la pérdida de
-DPO. A cada respuesta de un par le corresponde una recompensa implícita
-igual a $\beta$ veces el cambio en el logaritmo de su probabilidad respecto
-del modelo de referencia~\cite{dpo}. El margen entre las dos recompensas
-puede crecer incluso cuando la solución correcta pierde probabilidad, si
-la incorrecta pierde todavía más. Eso es lo que observamos en los últimos
-50 pasos del entrenamiento. La recompensa media fue de $-5{,}10$ para las
-respuestas elegidas y de $-18{,}77$ para las rechazadas, de modo que el
-margen medio alcanzó $+13{,}67$ y el modelo ordenó correctamente todos los
-pares de esos lotes.
+Para entender cómo pudo mejorar el ordenamiento de los pares mientras empeoraba la
+generación, examinamos la recompensa implícita de DPO, que para cada respuesta
+equivale a $\beta$ veces el cambio en el logaritmo de su probabilidad respecto del
+modelo de referencia~\cite{dpo}. Puesto que la pérdida depende del margen entre las
+recompensas del par, ese margen puede aumentar aun cuando la solución correcta
+pierda probabilidad, siempre que la incorrecta pierda más. En efecto, durante los
+últimos 50 pasos la recompensa media fue de $-5{,}10$ para las respuestas elegidas y
+de $-18{,}77$ para las rechazadas, de modo que el margen medio llegó a $+13{,}67$ y
+el modelo ordenó correctamente todos los pares de esos lotes.
 
 Si el mismo patrón se daba fuera del entrenamiento, también debía ser
 visible al seguir la probabilidad de soluciones concretas en validación.
@@ -444,25 +438,24 @@ con pasos válidos ponderando cada estrato por su número de éxitos automático
 \fi
 
 \section{Conclusiones}
-Con veinte minutos de ajuste en una H100, Qwen3-1.7B resolvió más problemas
-nuevos de física al dedicar los primeros cinco minutos a demostraciones y
-continuar con GRPO que al emplear todo el tiempo en GRPO directo. Casi toda
-la ganancia en un intento provino de los enunciados con dos o tres
-conversiones, aunque su magnitud varió considerablemente entre familias.
-El contraste con SFT durante los veinte minutos precisa el alcance del
-hallazgo. Con un solo intento, la diferencia entre ambos modelos fue lo bastante
-pequeña como para que el intervalo incluyera cero. Si se permiten tres, el
-híbrido logra resolver una proporción mayor de las tareas.
+Con veinte minutos de ajuste en una H100, dedicar los primeros cinco a
+demostraciones y continuar con GRPO permitió a Qwen3-1.7B resolver más problemas
+nuevos de física que emplear todo el tiempo en GRPO directo. Aunque el tamaño de la
+mejora varió entre familias, casi toda la ganancia en un intento se concentró en los
+enunciados que exigían dos o tres conversiones. Al comparar el híbrido con SFT
+durante los veinte minutos, la conclusión depende de cuántas oportunidades tenga el
+modelo para responder, pues en un intento el intervalo de la diferencia incluyó
+cero, mientras que en tres el híbrido logró resolver una proporción mayor de los
+problemas.
 
-La validación ayuda a interpretar esa ventaja. Al comenzar GRPO, el
-híbrido del 25\,\% ya alcanzaba un pass@1 cercano al de su estado final,
+La validación sugiere que parte de esa ventaja ya estaba presente al terminar SFT, pues el
+híbrido del 25\,\% comenzó GRPO con un pass@1 cercano al de su estado final,
 y duplicar el tiempo inicial de SFT condujo a un resultado similar. La
 evidencia favorece, por tanto, el arranque supervisado frente al refuerzo
 directo bajo las condiciones evaluadas, sin identificar un reparto óptimo.
 Saber si la ventaja persiste con un entrenamiento más largo, con otras
 semillas o al contabilizar el costo de generar las demostraciones requiere
-comparaciones adicionales. El resultado de DPO deja además una implicación
-para la evaluación de estas estrategias. Una mejora en la preferencia entre
+comparaciones adicionales. Por último, el resultado de DPO muestra por qué conviene evaluar también la generación libre, dado que una mejora en la preferencia entre
 respuestas fijas puede coexistir con un deterioro marcado al generar
 soluciones para problemas nuevos.
 
