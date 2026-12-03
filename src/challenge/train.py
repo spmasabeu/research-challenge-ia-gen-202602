@@ -1,4 +1,4 @@
-"""SFT/GRPO públicos de TRL; QLoRA local, evidencia de actualización y checkpoints."""
+"""SFT, GRPO y DPO con TRL y QLoRA, evidencia de actualización y checkpoints."""
 
 import argparse
 import json
@@ -41,6 +41,31 @@ def tokenize_sft(tokenizer, rows, max_length):
     return result
 
 
+def prepare_dpo(tasks, rows, tokenizer, max_length):
+    by_id = {task["id"]: task for task in tasks}
+    pairs = []
+    seen = set()
+    for row in rows:
+        task = by_id.get(row["task_id"])
+        key = row["task_id"], row["chosen"], row["rejected"]
+        if task is None or row["prompt"] != task["prompt"] or key in seen:
+            raise ValueError("par DPO duplicado o ajeno a train")
+        if verify(task, row["chosen"])["reward"] != 1 or verify(task, row["rejected"])["status"] not in {"numeric", "unit"}:
+            raise ValueError("par DPO con preferencia inválida")
+        prompt = render_prompt(tokenizer, task["prompt"])
+        prefix = tokenizer.encode(prompt, add_special_tokens=False)
+        for completion in key[1:]:
+            suffix = tokenizer.encode(completion, add_special_tokens=False)
+            combined = tokenizer.encode(prompt + completion, add_special_tokens=False)
+            if not suffix or prefix + suffix != combined or len(combined) + 1 > max_length:
+                raise ValueError("el par DPO perdería el límite del prompt o se truncaría")
+        pairs.append({"prompt": prompt, "chosen": row["chosen"], "rejected": row["rejected"]})
+        seen.add(key)
+    if not pairs:
+        raise ValueError("DPO requiere pares de entrenamiento")
+    return pairs
+
+
 def grpo_rewards(prompts, completions, prompt_map):
     if len(prompts) != len(completions):
         raise ValueError("lotes de recompensa desalineados")
@@ -61,7 +86,7 @@ def check_resume(output, signature, checkpoint):
     return evidence
 
 
-def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=None, pilot=False):
+def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=None, pilot=False, dpo_path=None):
     import torch
     from datasets import Dataset
     from peft import (
@@ -72,13 +97,26 @@ def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=
     )
     from safetensors.torch import load_file
     from transformers import TrainerCallback, set_seed
-    from trl import GRPOConfig, GRPOTrainer, SFTConfig, SFTTrainer
+    from trl import (
+        DPOConfig,
+        DPOTrainer,
+        GRPOConfig,
+        GRPOTrainer,
+        SFTConfig,
+        SFTTrainer,
+    )
 
     class LocalGRPOTrainer(GRPOTrainer):
         def _generate_single_turn(self, *args, **kwargs):
             # TRL 0.24 genera fuera de training_step; no extender la caché autocast entre actualizaciones.
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 return super()._generate_single_turn(*args, **kwargs)
+
+    class LocalDPOTrainer(DPOTrainer):
+        def training_step(self, model, inputs, num_items_in_batch=None):
+            masks = inputs["prompt_attention_mask"], inputs["chosen_attention_mask"], inputs["rejected_attention_mask"]
+            self.state.num_input_tokens_seen += int(2 * masks[0].sum() + masks[1].sum() + masks[2].sum())
+            return super().training_step(model, inputs, num_items_in_batch)
 
     if tasks_path.name == "test.jsonl" or (not pilot and tasks_path.name != "train.jsonl"):
         raise ValueError("entrenar exclusivamente sobre train")
@@ -89,8 +127,10 @@ def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=
     load_tasks(tasks)
     if not tasks or config["max_steps"] < 1 or config["budget_seconds"] <= 0:
         raise ValueError("tareas o presupuesto inválidos")
-    if config["method"] not in {"sft", "grpo"}:
+    if config["method"] not in {"sft", "grpo", "dpo"}:
         raise ValueError("método desconocido")
+    if (config["method"] == "dpo") != (dpo_path is not None) or (dpo_path is not None and (initial_adapter or sft_path)):
+        raise ValueError("DPO requiere pares y parte del modelo base")
     prior_seconds = 0.0
     prior_tokens = 0
     if initial_adapter:
@@ -111,13 +151,16 @@ def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=
                  "sft_sha256": sha256(sft_path) if sft_path else None,
                  "initial_adapter": file_hashes(initial_adapter) if initial_adapter else None,
                  "code": evidence["code"], "versions": evidence["versions"]}
+    if dpo_path:
+        signature["dpo_sha256"] = sha256(dpo_path)
     previous_seconds = 0.0
     if resume:
         previous_seconds = check_resume(output, signature, resume)["phase_train_seconds"]
     else:
         output.mkdir(parents=True, exist_ok=False)
+        reference = "modelo base con adaptador desactivado" if dpo_path else "beta=0; sin modelo de referencia ni KL; optimizador nuevo entre fases"
         write_json(output / "metadata.json", {"signature": signature, "prior_train_seconds": prior_seconds,
-                   "reference_policy": "beta=0; sin modelo de referencia ni KL; optimizador nuevo entre fases", **evidence})
+                   "reference_policy": reference, **evidence})
         (output / "code").mkdir()
         for p in Path(__file__).parent.glob("*.py"):
             (output / "code" / p.name).write_bytes(p.read_bytes())
@@ -194,6 +237,18 @@ def run(config, tasks_path, output, sft_path=None, initial_adapter=None, resume=
         assert batch["labels"][0][mask.index(1):].ne(-100).all()
         if not resume:
             write_json(output / "mask-check.json", {"prompt_tokens": mask.index(1), "completion_tokens": sum(mask), "passed": True})
+    elif dpo_path:
+        pairs = prepare_dpo(tasks, read_rows(dpo_path), tokenizer, config["max_length"])
+        trainer = LocalDPOTrainer(model=model, ref_model=None, processing_class=tokenizer,
+                                  args=DPOConfig(**common, beta=config["beta"], max_length=config["max_length"],
+                                                 max_prompt_length=None, max_completion_length=None),
+                                  train_dataset=Dataset.from_list(pairs), callbacks=[EvidenceCallback()])
+        example = trainer.train_dataset[0]
+        batch = trainer.data_collator([example])
+        assert trainer.ref_model is None and trainer.is_peft_model
+        assert batch["prompt_attention_mask"].sum() == len(example["prompt_input_ids"])
+        assert batch["chosen_attention_mask"].sum() == len(example["chosen_input_ids"])
+        assert batch["rejected_attention_mask"].sum() == len(example["rejected_input_ids"])
     else:
         prompt_map = {render_prompt(tokenizer, t["prompt"]): t["prompt"] for t in tasks}
 
@@ -272,12 +327,13 @@ def main():
     parser.add_argument("--tasks", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--sft", type=Path)
+    parser.add_argument("--dpo", type=Path)
     parser.add_argument("--initial-adapter", type=Path)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--pilot", action="store_true", help="infraestructura sobre desarrollo; no resultado E2")
     args = parser.parse_args()
     run(json.loads(args.config.read_text()), args.tasks, args.out, args.sft,
-        args.initial_adapter, args.resume, args.pilot)
+        args.initial_adapter, args.resume, args.pilot, dpo_path=args.dpo)
 
 
 if __name__ == "__main__":

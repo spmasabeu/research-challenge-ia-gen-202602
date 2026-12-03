@@ -1,0 +1,267 @@
+\documentclass[20pt,,margin=1in,innermargin=-4.5in,blockverticalspace=-0.25in]{tikzposter}
+\geometry{paperwidth=42in,paperheight=32.5in}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage{SUtheme}
+\usepackage{xcolor}
+
+\usepackage{mwe} % for placeholder images
+
+\addbibresource{refs.bib}
+
+% set theme parameters
+\tikzposterlatexaffectionproofoff
+\usetheme{SUTheme}
+\usecolorstyle{SUStyle}
+\usetitlestyle{Filled}
+\graphicspath{{figure/}}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault} 
+\usepackage[T1]{fontenc}
+
+
+\title{Minería  de procesos en la atención del cáncer cervicouterino}
+\author{Rodrigo Fuentes - Sebastian Palma - Felipe Marin - Benjamin Castro}
+\institute{Pontifica Universidad Católica de Chile}
+\titlegraphic{\includegraphics[width=0.11\textwidth]{su_logo/UC BLANCO-01.png}}
+
+% begin document
+\begin{document}
+\maketitle
+\centering
+\begin{columns}
+
+    %%%%%%%%%%%%%%%%% INICIO %%%%%%%%%%%%%%%%%
+    \column{0.32}
+    \block{Problema}{
+    La atención del cáncer cervicouterino sigue protocolos clínicos, pero las trayectorias reales pueden diferir en tiempos, secuencias y coordinación entre servicios. Este estudio aplica minería de procesos sobre un log hospitalario público para reconstruir el proceso observado y contrastarlo con los plazos de oportunidad GES.
+    }
+
+
+    %%%%%%%%%%%%%%%%% LOG DE EVENTOS %%%%%%%%%%%%%%%%%
+    \block{Log de eventos}{
+    
+    El log utilizado proviene del \textit{BPI Challenge 2011} y corresponde a atenciones de un hospital ginecológico holandés. El registro original presenta alta complejidad: \textbf{1.143 casos}, \textbf{981 variantes}, \textbf{620 actividades} y múltiples tipos de cáncer ginecológico.
+    
+    \vspace{0.4em}
+    
+    Para hacerlo interpretable, se aplicó un preprocesamiento orientado a reducir ruido y granularidad:
+    
+    \begin{itemize}
+        \item Abstracción de actividades clínicas a \textbf{servicios hospitalarios}.
+        \item Colapso de eventos repetidos con el mismo \textit{timestamp} o consecutivos.
+        \item Filtrado de casos correspondientes a \textbf{cáncer cervicouterino invasor}.
+    \end{itemize}
+    
+    \vspace{0.4em}
+    
+    Tras el preprocesamiento, el log final quedó compuesto por \textbf{90 pacientes}, \textbf{5.148 eventos}, \textbf{30 servicios} y \textbf{84 variantes}, manteniendo una alta heterogeneidad clínica.
+    }
+
+    %%%%%%%%%%%%%%%%% INICIO PREGUNTA 1 %%%%%%%%%%%%%%%%%
+    \block{PI-1: Trayectoria clínica real}{
+    
+    \textbf{Pregunta:} ¿Cuál es la trayectoria clínica real de las pacientes con cáncer cervicouterino?
+    
+    \vspace{0.25em}
+    
+    \textbf{Métrica:} Modelo de proceso descubierto a partir de la secuencia de servicios del log.
+    
+    \vspace{0.35em}
+    
+    \begin{tikzfigure}[Trayectoria clínica descubierta mediante Heuristic Miner]
+        \includegraphics[width=0.90\linewidth]{figures/pi1_heuristic_miner.jpeg}
+    \end{tikzfigure}
+    
+    \vspace{0.25em}
+    
+    \textbf{Hallazgo:} El proceso se organiza en torno a \textbf{Obstetricia/Ginecología}, conectado con servicios diagnósticos y terapéuticos como \textbf{Laboratorio}, \textbf{Pabellón}, \textbf{Patología}, \textbf{Quirófanos}, \textbf{Radiología} y \textbf{Radioterapia}.
+    
+    \vspace{0.25em}
+    
+    \textbf{Implicancia:} La atención real no sigue una ruta lineal única, pero puede representarse como una trayectoria clínica interpretable para monitorear desviaciones.
+    }
+
+
+    %%%%%%%%%%%%%%%%% INICIO PREGUNTA 2 %%%%%%%%%%%%%%%%%
+    \column{0.36}
+
+    \block{PI-2: Trayectorias según estadio}{
+    
+    \textbf{Pregunta:} ¿Cambian las trayectorias clínicas según el estadio de la enfermedad?
+    
+    \vspace{0.2em}
+    
+    \textbf{Métrica:} \textit{Throughput time} por subgrupo de diagnóstico, medido como días entre el primer y último evento de cada paciente.
+    
+    \vspace{0.2em}
+    
+    \begin{tikzfigure}[Duración total del proceso por estadio clínico]
+        \includegraphics[width=0.45\linewidth]{figures/pi2_throughput_estadio.jpeg}
+    \end{tikzfigure}
+    
+    \vspace{0.2em}
+    
+    \textbf{Hallazgo:} Los estadios avanzados \textbf{III--IV} no presentaron trayectorias más largas que los estadios tempranos \textbf{I--II}; la diferencia no fue significativa (\textbf{Wilcoxon p = 0.107}).
+    
+    \vspace{0.2em}
+    
+    \textbf{Implicancia:} El estadio clínico no reconfigura por sí solo el núcleo asistencial; ambos grupos comparten los principales servicios del proceso.
+    }
+    
+    %%%%%%%%%%%%%%%%% INICIO PREGUNTA 3 %%%%%%%%%%%%%%%%%
+    \block{PI-3: Edad y duración del proceso}{
+    
+    \textbf{Pregunta:} ¿La edad cambia la duración de las trayectorias clínicas?
+    
+    \vspace{0.2em}
+    
+    \textbf{Métrica:} \textit{throughput time} = días entre el primer y último evento de cada paciente.
+    
+    \vspace{0.2em}
+    
+    \begin{tikzfigure}[Tiempo total de proceso por grupo etario]
+        \includegraphics[width=0.5\linewidth]{figures/pi3_throughput_edad.jpeg}
+    \end{tikzfigure}
+    
+    \vspace{0.2em}
+    
+    \textbf{Hallazgo:} las pacientes más jóvenes presentan trayectorias más largas. La mediana cae de 
+    \textbf{288 días} en <36 años a \textbf{73,5 días} en >60 años 
+    (\textbf{Kruskal-Wallis p = 0.0279}).
+    
+    \vspace{0.2em}
+    
+    \textbf{Implicancia:} la edad revela diferencias relevantes en duración y seguimiento del proceso.
+    }
+    %%%%%%%%%%%%%%%%% FIN PREGUNTA 3 %%%%%%%%%%%%%%%%%
+
+    %%%%%%%%%%%%%%%%% INICIO PREGUNTA 4 %%%%%%%%%%%%%%%%%
+    \block{PI-4: Conformidad temporal GES}{
+    
+    \textbf{Pregunta:} ¿Qué etapas cumplen o incumplen los plazos GES?
+    
+    \vspace{0.2em}
+    
+    \textbf{Métrica:} \% cumplimiento = casos dentro del plazo / casos evaluables por etapa.
+    
+    \vspace{0.2em}
+    
+    \begin{center}
+    \begin{tabular}{lcc}
+    \textbf{Etapa} & \textbf{Plazo} & \textbf{Cumple} \\
+    Confirmación & $\leq$40 días & 95,6\% \\
+    Etapificación & $\leq$20 días & 100,0\% \\
+    Tratamiento & $\leq$20 días & \textbf{87,1\%} \\
+    Seguimiento & $\leq$90 días & 93,2\% \\
+    \end{tabular}
+    \end{center}
+    
+    \vspace{0.2em}
+
+    % GRAFICO OPCIONAL OCUPA MUCHO ESPACIO Y NO ES TAN RELEVANTE CON LA TABLA RESUMEN CREADA
+    %\begin{tikzfigure}[Plazos GES para cáncer cervicouterino]
+    %    \includegraphics[width=0.78\linewidth]{figures/pi4_plazos_ges.jpeg}
+    %\end{tikzfigure}
+    
+    \vspace{0.2em}
+    
+    \textbf{Hallazgo:} la mayor brecha temporal está en el \textbf{inicio del tratamiento invasor}, no en diagnóstico ni etapificación.
+    
+    \vspace{0.2em}
+    
+    \textbf{Implicancia:} se justifica un \textit{fast track} con alertas antes del límite de 20 días.
+    }
+    %%%%%%%%%%%%%%%%% FIN PREGUNTA 4 %%%%%%%%%%%%%%%%%
+
+    \column{0.32}
+
+    %%%%%%%%%%%%%%%%% INICIO PREGUNTA 5 %%%%%%%%%%%%%%%%%
+
+    \block{PI-5: Cuellos de botella entre servicios}{
+    
+    \textbf{Pregunta:} ¿Dónde se concentran las mayores esperas entre servicios?
+    
+    \vspace{0.2em}
+    
+    \textbf{Métrica:} Espera mediana entre servicios, medida como días entre el término de un servicio y el inicio del siguiente.
+    
+    \vspace{0.3em}
+    
+    \begin{center}
+    \begin{tabular}{lcc}
+    \textbf{Transición} & \textbf{n} & \textbf{Mediana} \\
+    RT $\rightarrow$ Ginecología & 20 & \textbf{41,5 d} \\
+    Ginecología $\rightarrow$ RT & 11 & \textbf{31,0 d} \\
+    Enfermería $\rightarrow$ Ginecología & 15 & 30,0 d \\
+    Laboratorio $\rightarrow$ Ginecología & 20 & 18,0 d \\
+    \end{tabular}
+    \end{center}
+    
+    \vspace{0.2em}
+    
+    \textbf{Hallazgo:} Los mayores cuellos de botella no están en los servicios con mayor volumen, sino en transiciones poco frecuentes y de alta latencia, especialmente entre \textbf{Radioterapia} y \textbf{Obstetricia/Ginecología}.
+    
+    \vspace{0.2em}
+    
+    \textbf{Implicancia:} La mejora prioritaria es coordinar derivación y agendamiento entre Radioterapia y Ginecología para reducir tiempos de espera.
+    }
+    %%%%%%%%%%%%%%%%% FIN PREGUNTA 5 %%%%%%%%%%%%%%%%%
+    
+    %%%%%%%%%%%%%%%%% INICIO INICIATIVAS DE MEJORA %%%%%%%%%%%%%%%%%
+    \block{Iniciativas de mejora}{
+    
+    Los resultados muestran que la principal oportunidad de mejora no está en los servicios con mayor volumen, sino en las transiciones de alta espera y en la etapa de tratamiento.
+    
+    \vspace{0.3em}
+    
+    \begin{itemize}
+        \item \textbf{Fast track para tratamiento invasor:} la etapa de tratamiento presentó el menor cumplimiento GES (\textbf{87,1\%}). Se propone activar alertas cuando una paciente se acerque al límite de \textbf{20 días} desde la etapificación.
+    
+        \item \textbf{Agendamiento coordinado Radioterapia--Ginecología:} las mayores esperas se concentran entre ambos servicios, con medianas de \textbf{41,5 días} y \textbf{31,0 días} según la dirección de la transición.
+    
+        \item \textbf{Seguimiento activo de trayectorias incompletas:} las pacientes mayores presentan trayectorias más cortas, lo que podría reflejar menor intensidad de atención, abandono o registros incompletos.
+    
+        \item \textbf{Ruta clínica de referencia:} formalizar el modelo descubierto como base para comparar periódicamente el flujo real de pacientes y monitorear desviaciones.
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \textbf{Foco operativo:} reducir tiempos de espera, aumentar cumplimiento GES y mejorar la coordinación entre servicios críticos.
+    }
+    %%%%%%%%%%%%%%%%% FIN INICIATIVAS DE MEJORA %%%%%%%%%%%%%%%%%
+    
+    
+    %%%%%%%%%%%%%%%%% INICIO CONCLUSIONES %%%%%%%%%%%%%%%%%
+    \block{Conclusiones}{
+    
+    La minería de procesos permitió transformar un log hospitalario altamente heterogéneo en una representación interpretable de la atención del cáncer cervicouterino.
+    
+    \vspace{0.3em}
+    
+    \begin{itemize}
+        \item El proceso real presenta alta variabilidad: \textbf{84 variantes en 90 pacientes}.
+    
+        \item El estadio clínico no modificó significativamente la duración del proceso, mientras que la edad sí mostró diferencias relevantes.
+    
+        \item La conformidad temporal con GES fue alta en general, pero el \textbf{tratamiento invasor} concentró la menor tasa de cumplimiento.
+    
+        \item Los cuellos de botella no se explican por volumen de eventos, sino por transiciones poco frecuentes y de alta latencia.
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \textbf{Conclusión central:} la principal mejora está en coordinar \textbf{Radioterapia} y \textbf{Obstetricia/Ginecología}, eje donde convergen las mayores esperas y brechas de oportunidad GES.
+    }
+    %%%%%%%%%%%%%%%%% FIN CONCLUSIONES %%%%%%%%%%%%%%%%%
+
+\end{columns}
+\end{document}

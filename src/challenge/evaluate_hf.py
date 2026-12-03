@@ -134,12 +134,21 @@ def score(tasks_path, output):
     return summary
 
 
-def run(tasks_path, output, config, adapter=None):
+def check_evaluation_split(tasks_path, test_sha256):
+    if tasks_path.name == "test.jsonl":
+        if test_sha256 is None:
+            raise ValueError("test reservado para cierre; no se evalúa en E2")
+        if sha256(tasks_path) != test_sha256:
+            raise ValueError("test ajeno al manifiesto E3")
+    elif test_sha256 is not None:
+        raise ValueError("el manifiesto E3 exige la partición test.jsonl")
+
+
+def run(tasks_path, output, config, adapter=None, test_sha256=None):
+    check_evaluation_split(tasks_path, test_sha256)
     import torch
     from transformers import set_seed
 
-    if tasks_path.name == "test.jsonl":
-        raise ValueError("test reservado para cierre; no se evalúa en E2")
     tasks = read_rows(tasks_path)
     load_tasks(tasks)
     if not tasks or len({t["id"] for t in tasks}) != len(tasks) or config["samples"] < 1 or config.get("batch_size", 1) < 1:

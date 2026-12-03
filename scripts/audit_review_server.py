@@ -12,25 +12,33 @@ import json
 import os
 import sys
 import tempfile
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import audit_calc as calc
 
-_args = argparse.ArgumentParser(description="Interfaz local de auditoría humana E2")
+_args = argparse.ArgumentParser(description="Interfaz local de auditoría humana")
 _args.add_argument("names", nargs="+", help="prefijos de reviewed/, p. ej. grpo hybrid")
 _args.add_argument("--root", default=Path(__file__).resolve().parents[1], type=Path)
+_args.add_argument("--e3-reviewed", type=Path, help="carpeta de copias revisables de E3")
+_args.add_argument("--reviewer", help="identificador humano para los nuevos dictámenes E3")
 _opts = _args.parse_args()
+if bool(_opts.e3_reviewed) != bool(_opts.reviewer):
+    _args.error("E3 requiere --e3-reviewed y --reviewer")
 ROOT = _opts.root.resolve()
 NAMES = _opts.names
-DIR = ROOT / "data/units/project-e2/audits/reviewed"
-FILES = {n: DIR / f"{n}-human-reviewed.jsonl" for n in NAMES}
+DIR = _opts.e3_reviewed or ROOT / "data/units/project-e2/audits/reviewed"
+if any(Path(name).name != name for name in NAMES):
+    _args.error("indicar nombres de rutas, sin directorios")
+FILES = {n: DIR / (f"{n}.jsonl" if _opts.e3_reviewed else f"{n}-human-reviewed.jsonl") for n in NAMES}
 _missing = [str(f) for f in FILES.values() if not f.exists()]
 if _missing:
     sys.exit("No encuentro: " + ", ".join(_missing) + "\nPasa la ruta del repo como primer argumento.")
-EDITABLE = ("reviewer_type", "judgment", "reason")
+EDITABLE = ("reviewer_type", "judgment", "reason") + (("auditor",) if _opts.e3_reviewed else ())
 JUDGMENTS = ("keep", "reject", "uncertain")
+WRITE_LOCK = threading.Lock()
 
 
 def load(name):
@@ -85,6 +93,8 @@ def save(body):
     new = dict(old)
     new.update({"reviewer_type": None, "judgment": None, "reason": None} if clear else
                {"reviewer_type": "human", "judgment": judgment, "reason": reason})
+    if _opts.e3_reviewed:
+        new["auditor"] = None if clear else _opts.reviewer
     # invariante: solo cambian los campos editables y el orden de claves se conserva
     assert list(new) == list(old)
     assert all(new[k] == old[k] for k in old if k not in EDITABLE)
@@ -118,7 +128,9 @@ class H(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         try:
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            self._send(200, save(body))
+            with WRITE_LOCK:
+                saved = save(body)
+            self._send(200, saved)
         except Exception as e:  # noqa: BLE001
             self._send(400, {"error": str(e)})
 

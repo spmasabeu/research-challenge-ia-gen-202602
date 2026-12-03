@@ -1,0 +1,108 @@
+{
+  "test_sha256": "911e3a5203f954c6bb7c0753092effc09b76fd702a10f8da3a20a50121208193",
+  "verifier_version": "verifier-11",
+  "dataset": "85350797339280a33b932ba98804db9ee7d27bcf41a70c108901266b9dfb3272",
+  "corpus": "6fbec51aff58cdd029ea649af98acba991ba7d69be32f5df3303da0763ccbe13",
+  "code": {
+    "__init__.py": "02f1632a912b802498264c62f062274c290e4a852a2d5691b4712de5023c9068",
+    "derive.py": "fc683d617d717618b3ef7e5ed9efcdabd09753fd0811ac5e1f6701037ec280f5",
+    "evaluate.py": "50bbdbff21fd194d26770036c44518a5d285ebf404b3adc57748ad7c0eadf070",
+    "evaluate_hf.py": "40e9484fe1ba3304a472fd7dc797523204bcf7f4af8de34a084031444d31882e",
+    "frontier.py": "165fb2fb85940eb18183f251662d2e06bb5648b99b44972385b51086845e23fc",
+    "generator.py": "84419df0b8ee0e23da40676bf3d52612f07c8abad11e1beea5924fb18e5f79a3",
+    "harness.py": "e9bcbb1ee4fa2a4a28433b62f4d12f00b20125474740d02f9dba5de5aa8cd970",
+    "models.py": "92473a272836d48adee6632cf390858299adf1b5564a05533c2ac4f4d68cf919",
+    "train.py": "9f6f3ee9ca2ee06f455fe0bfa398b7fe8f5c0e19b1d3d3a0ebe8f01559d02c6f",
+    "verifier.py": "45bec4f65b043f7ab250fc2dc069f771c7d8a8b8ebb7d01b21c0af1ee1fc49a3"
+  },
+  "runner": "dae1c7b355ebc3ead70c99ecdbe0131103ca4e677b80aac5ae9ae2fc7208ed2e",
+  "validation_sha256": "3e86a14650e39517c2f774a4aa6bf1bd83ff3acc05b4c7f231aa2e2a53e11bf7",
+  "validation_generation_seconds": 14197.505729842005,
+  "evaluation": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "quantization": "nf4",
+    "samples": 4,
+    "max_context": 2048,
+    "generation": {
+      "max_new_tokens": 512,
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_k": 40,
+      "top_p": 0.9
+    },
+    "batch_size": 8
+  },
+  "routes": {
+    "control": null,
+    "sft": {
+      "README.md": "cf5b5ad06cb81131b45a950681944a10bb8ab214e2c1d6910df96e0e5b10b127",
+      "adapter_config.json": "3e6be928b5209ad20c0fea20b76bf4855458f1a0ce4abdc8c893ce95c8428db4",
+      "adapter_model.safetensors": "9eaa57ef0106f43648d542906e0bd56c61ac8e915836bb4ec969f4e0ff1a559e",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "cost.json": "1512a3dde7dbd034e00057e8395fd11a0567b765523581498c70e967a5613af4",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "68f2cfe250d0fd2c445bcbeb49183726d6c4dfca493bd10599742410c2fc4a79",
+      "training_args.bin": "61be4778b0249e9190bf648f64ddad6f2d337673903a52479bc5fdd517999623",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "grpo": {
+      "README.md": "99e6d10b1627888f966e84a66451131c75378576017f6e1a6dc1d6abdb43c4a2",
+      "adapter_config.json": "3e6be928b5209ad20c0fea20b76bf4855458f1a0ce4abdc8c893ce95c8428db4",
+      "adapter_model.safetensors": "5008391215c82147b81dc07dbbae3b590116620767737af0338314c87462c2b2",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "cost.json": "67868f78455026a093e94b2c42b07b9cea3075c7b57e97e6458391d1bc0277b0",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "tokenizer.json": "94b2b680da9b4ffb43847b5a36ca1ad01268879c01c6425725723f6879f1649a",
+      "tokenizer_config.json": "68f2cfe250d0fd2c445bcbeb49183726d6c4dfca493bd10599742410c2fc4a79",
+      "training_args.bin": "b03ad8e4541efef1321c58ada987c62cfa548f90b9493b5bea3ca3e1d7f590eb",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "sft-grpo": {
+      "README.md": "99e6d10b1627888f966e84a66451131c75378576017f6e1a6dc1d6abdb43c4a2",
+      "adapter_config.json": "3e6be928b5209ad20c0fea20b76bf4855458f1a0ce4abdc8c893ce95c8428db4",
+      "adapter_model.safetensors": "949401fd3be60839bf885321404d4be1dcb409782c2a370d2712ea7dfdd9d897",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "cost.json": "4920c5215273096802b5c6b04a3405a329df5a75030a161765e84f3eb127bf8b",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "tokenizer.json": "94b2b680da9b4ffb43847b5a36ca1ad01268879c01c6425725723f6879f1649a",
+      "tokenizer_config.json": "68f2cfe250d0fd2c445bcbeb49183726d6c4dfca493bd10599742410c2fc4a79",
+      "training_args.bin": "c8e7a772b3b20caca1760925a98dd488113e5cca0432673808c4f893aebc0f27",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "dpo": {
+      "README.md": "3ea276c234b064f75020cb3f57a2e67698c182ebb1249784ac72b6beb7eacdf1",
+      "adapter_config.json": "1cecb5de3e478321f7f51e0b90aa275a818edab4f07a124cea5eb41080b2f62b",
+      "adapter_model.safetensors": "461108bed2478c8275397656895f61b2d2a7f727299593bff7faca0179a6290d",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "cost.json": "c85ca663dbab7a3103fe6b175917b2edb80ff30bd6cf5e0e565b0cf8fb887528",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "68f2cfe250d0fd2c445bcbeb49183726d6c4dfca493bd10599742410c2fc4a79",
+      "training_args.bin": "492123a24cabe7f6ad2e8eb5de5ce450702ee60590cfc39afb44794ea9c0c40a",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "training_runs": {
+    "sft": "data/units/project-e2/runs/sft",
+    "grpo": "data/units/project-e2/runs/grpo",
+    "sft-grpo": "data/units/project-e2/runs/sft-grpo",
+    "dpo": "data/units/project-e3/rtx-backup/dpo",
+    "sft-grpo-50": "data/units/project-e3/rtx-v1/runs/sft-grpo-50"
+  },
+  "reused_validation": {
+    "control": "data/units/project-e2/runs/control",
+    "sft": "data/units/project-e2/runs/sft-final-eval",
+    "grpo": "data/units/project-e2/runs/grpo-final-eval",
+    "sft-grpo": "data/units/project-e2/runs/sft-grpo-final-eval"
+  }
+}

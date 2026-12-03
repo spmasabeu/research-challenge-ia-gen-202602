@@ -5,6 +5,7 @@ import csv
 import json
 import random
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 from statistics import mean, quantiles
 
@@ -59,10 +60,12 @@ def cumulative_tokens(adapter, sources):
     return None
 
 
-def paired_bootstrap(tasks, labels_by_route, repetitions=2000, seed=7305):
+def paired_bootstrap(tasks, labels_by_route, repetitions=2000, seed=7305, samples=3, additional_contrasts=()):
     """IC percentil pareado por problema, estratificado por familia/estructura."""
     by_id = {t["id"]: t for t in tasks}
-    expected = {(t["id"], i) for t in tasks for i in range(3)}
+    if samples < 3:
+        raise ValueError("bootstrap requiere al menos tres muestras")
+    expected = {(t["id"], i) for t in tasks for i in range(samples)}
     strata = defaultdict(set)
     groups = defaultdict(list)
     for task in tasks:
@@ -73,12 +76,15 @@ def paired_bootstrap(tasks, labels_by_route, repetitions=2000, seed=7305):
     scores = {}
     for route, labels in labels_by_route.items():
         if len(labels) != len(expected) or {(r["task_id"], r["sample_index"]) for r in labels} != expected:
-            raise ValueError("bootstrap requiere las mismas tareas y tres respuestas completas")
-        successes = defaultdict(list)
+            count = "tres" if samples == 3 else str(samples)
+            raise ValueError(f"bootstrap requiere las mismas tareas y {count} respuestas completas")
+        successes = defaultdict(int)
         for row in labels:
-            successes[row["task_id"]].append(row["status"] == "correct")
-        scores[route] = {key: {"1": mean(mean(successes[t]) for t in ids),
-                              "3": mean(any(successes[t]) for t in ids)} for key, ids in groups.items()}
+            successes[row["task_id"]] += row["status"] == "correct"
+        scores[route] = {key: {"1": mean(successes[t] / samples for t in ids),
+                              "3": mean(successes[t] > 0 if samples == 3 else
+                                        1 - comb(samples - successes[t], 3) / comb(samples, 3) for t in ids)}
+                         for key, ids in groups.items()}
     rng = random.Random(seed)
     draws = {route: {k: [] for k in ("1", "3")} for route in scores}
     differences = {route: {k: [] for k in ("1", "3")} for route in scores}
@@ -108,6 +114,11 @@ def paired_bootstrap(tasks, labels_by_route, repetitions=2000, seed=7305):
                                 - mean(p[k] for p in scores["grpo"].values()) for k in ("1", "3")},
             "ci95": {k: interval([hybrid - grpo for hybrid, grpo in
                                   zip(draws["sft-grpo"][k], draws["grpo"][k])]) for k in ("1", "3")}}
+    for name, left, right in additional_contrasts:
+        result[name] = {
+            "pass_at_k_delta": {k: result["routes"][left]["pass_at_k"][k]
+                                - result["routes"][right]["pass_at_k"][k] for k in ("1", "3")},
+            "ci95": {k: interval([a - b for a, b in zip(draws[left][k], draws[right][k])]) for k in ("1", "3")}}
     return result
 
 

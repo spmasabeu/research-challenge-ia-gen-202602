@@ -1,0 +1,14 @@
+\IfFileExists{results.tex}{\input{results}}{
+  \newcommand{\draftstate}{\begin{center}\textbf{Borrador · resultados E3 en preparación}\end{center}}
+  \newcommand{\testresults}{\paragraph{Avance en validación (E2).}
+  El modelo base obtuvo 69,44\,\% en pass@1, SFT 76,57\,\%, GRPO 69,35\,\%
+  y el híbrido 73,89\,\%. La evaluación final en los problemas reservados queda pendiente.}
+  \newcommand{\sensitivityresults}{Pendiente comparar 25\,\% y 50\,\% de SFT en validación.}
+  \let\posterresults\testresults
+  \let\postersensitivity\sensitivityresults
+  \newcommand{\auditresults}{Los 287 dictámenes de E2 corresponden a validación,
+  corpus y calibración. La auditoría humana de E3 queda pendiente.}
+  \newcommand{\conclusions}{En E2, el híbrido superó a GRPO por 4,54 puntos
+  porcentuales en pass@1 de validación, mientras SFT obtuvo la mayor cifra
+  observada. El contraste principal de E3 se determinará al cerrar el test.}
+}

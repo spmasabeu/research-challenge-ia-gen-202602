@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,booktabs,graphicx,xcolor}
+\usepackage[scaled=1]{helvet}
+\usepackage[paperwidth=84.1cm,paperheight=59.4cm,left=2.5cm,right=2.5cm,top=1.9cm,bottom=1.9cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={¿Conviene iniciar GRPO con ajuste supervisado?},
+pdfauthor={Fernando Fajardo, Sebastian Palma, Benjamin Prieto y Rodrigo Ugarte},
+pdfsubject={Póster de investigación, IIC-3694}}
+\definecolor{ucblue}{HTML}{002F5F}
+\definecolor{teal}{HTML}{006C5B}
+\definecolor{ink}{HTML}{101820}
+\definecolor{slate}{HTML}{394F5C}
+\definecolor{pale}{HTML}{EAF2F5}
+\definecolor{rulegray}{HTML}{B6CAD1}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\heading}[1]{{\color{ucblue}\fontsize{34}{39}\selectfont\bfseries #1\par}\vspace{.32cm}}
+\newcommand{\subhead}[1]{\par\vspace{.65cm}{\color{ucblue}\fontsize{27}{32}\selectfont\bfseries #1\par}\vspace{.14cm}}
+\newcommand{\bodytype}{\fontsize{28}{35}\selectfont}
+\newcommand{\notetype}{\fontsize{24}{30}\selectfont\color{slate}}
+\input{results}
+\begin{document}\color{ink}
+\setlength{\fboxsep}{.85cm}
+\colorbox{ucblue}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\color{white}\begin{minipage}[c]{.83\linewidth}
+{\fontsize{25}{31}\selectfont IIC-3694 \quad Inteligencia Artificial Generativa\par}\vspace{.34cm}
+{\fontsize{64}{70}\selectfont\bfseries ¿Conviene iniciar GRPO con ajuste supervisado?\par}\vspace{.4cm}
+{\fontsize{25}{31}\selectfont Fernando Fajardo · Sebastian Palma · Benjamin Prieto · Rodrigo Ugarte\par}
+\end{minipage}\hfill\begin{minipage}[c]{.135\linewidth}
+\includegraphics[width=\linewidth]{../template_poster_paper/su_logo/UC BLANCO-01.png}
+\end{minipage}
+\end{minipage}}
+\par\vspace{1.05cm}
+
+\begin{minipage}[t]{.612\linewidth}\vspace{0pt}
+{\fontsize{24}{29}\selectfont\bfseries\color{teal} Prueba principal en Peteroa H100\par}
+\vspace{.12cm}
+\begin{minipage}[c]{.32\linewidth}
+{\fontsize{98}{102}\selectfont\bfseries\color{teal} +7,19\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.66\linewidth}
+{\fontsize{35}{40}\selectfont\bfseries\color{ucblue} puntos porcentuales más en un intento\par}
+{\bodytype Dedicar a SFT los primeros cinco minutos elevó el acierto del 69,51\,\% de GRPO directo al 76,70\,\% del híbrido.\par}
+\end{minipage}
+\par\vspace{.35cm}
+\includegraphics[width=\linewidth]{contrastes-poster.pdf}
+{\notetype Cada punto compara dos estrategias sobre los mismos problemas. Los intervalos de confianza se calcularon manteniendo juntas sus tres variantes. Frente a SFT solo, la ventaja se distingue al permitir tres intentos.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.359\linewidth}\vspace{0pt}
+\setlength{\fboxsep}{.83cm}
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\heading{Cinco estrategias en prueba}
+{\bodytype Evaluamos Qwen3-1.7B en seis familias de física en español. Los 120 problemas reservados dieron lugar a 360 enunciados, con ocho respuestas por enunciado y estrategia.\par}
+\vspace{.48cm}
+{\centering\fontsize{29}{36}\selectfont\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{.33cm}\testtable\par}
+\vspace{.45cm}
+{\notetype Pass@1 y pass@3 estiman la probabilidad (\%) de obtener al menos un acierto en uno y tres intentos. El tiempo incluye todas las fases de ajuste.\par}
+\end{minipage}}
+\end{minipage}
+\par\vspace{.9cm}{\color{rulegray}\rule{\linewidth}{1.4pt}}\par\vspace{.7cm}
+
+\begin{minipage}[t]{.313\linewidth}\vspace{0pt}
+\heading{Cómo se usó la GPU}
+{\bodytype En la GPU de desarrollo, cada paso de GRPO tomó 39,5 s. Fijamos veinte minutos para observar unas treinta actualizaciones y mantuvimos ese presupuesto al entrenar las cuatro estrategias en Peteroa.\par}
+\subhead{Distribución del híbrido en H100}
+{\setlength{\fboxsep}{0pt}\colorbox{teal}{\parbox[c][2.5cm][c]{.244\linewidth}{\centering\color{white}\fontsize{23}{28}\selectfont\bfseries SFT\\295,4 s}}%
+\colorbox{ucblue}{\parbox[c][2.5cm][c]{.756\linewidth}{\centering\color{white}\fontsize{23}{28}\selectfont\bfseries GRPO\\917,7 s}}\par}
+\vspace{.32cm}
+{\bodytype A partir de 1.800 tareas de entrenamiento obtuvimos 3.362 demostraciones para SFT. Qwen3-8B, el modelo generador, las produjo antes de iniciar el reloj del ajuste. En GRPO, Qwen3-1.7B genera cuatro respuestas al mismo enunciado y aprende de sus diferencias de recompensa. Reservamos 360 tareas para validación.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.313\linewidth}\vspace{0pt}
+\heading{Dónde mejoró el acierto}
+{\bodytype De los 207 aciertos netos adicionales del híbrido frente a GRPO, 201 correspondieron al nivel difícil, que exige dos o tres conversiones.\par}
+\vspace{.35cm}
+{\centering\setlength{\tabcolsep}{.24cm}\fontsize{26}{31}\selectfont
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ccc@{}}\toprule
+Fácil & Medio & Difícil\\
+{\bfseries +24} & {\bfseries\textminus18} & {\bfseries\color{teal}+201}\\\bottomrule
+\end{tabular*}\par}
+\vspace{.18cm}
+{\notetype Saldo en 960 respuestas por nivel y estrategia. En velocidad difícil el híbrido acertó el 90,6\,\% de las veces y en luminosidad difícil, el 0\,\%.\par}
+\subhead{Sensibilidad al reparto}
+{\bodytype En validación, pasar del 25 al 50\,\% de tiempo en SFT cambió el pass@1 en $+0{,}09$ puntos (IC 95\,\% de $-2{,}50$ a 2,59). El reparto óptimo sigue abierto.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.313\linewidth}\vspace{0pt}
+\heading{Qué ocurrió con DPO}
+{\bodytype Al ajustar el modelo inicial con 769 pares de preferencias, mejoró el margen entre la solución correcta y la incorrecta en 10 de 12 pares de validación. Sin embargo, las 12 soluciones correctas perdieron probabilidad. En la prueba de Peteroa, DPO acertó en 58 de 2.880 respuestas.\par}
+\vspace{.35cm}
+{\notetype Al dividir 7.477 m por 99 s, DPO respondió ocho veces 747,7 m/s. La unidad era correcta, pero la velocidad esperada era de aproximadamente 75,525 m/s.\par}
+\subhead{Comprobación en la RTX 3050}
+{\notetype Con los mismos datos y la misma semilla, el híbrido volvió a superar a GRPO directo (+4,38 puntos en un intento), aunque el mayor pass@1 correspondió a SFT en esa GPU.\par}
+\end{minipage}
+
+\vfill
+{\setlength{\fboxsep}{.7cm}
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\begin{minipage}[t]{.48\linewidth}
+{\fontsize{26}{31}\selectfont\bfseries\color{ucblue} Qué cambió al corregir la instrucción\par}
+{\notetype Con los mismos pesos, escribir la unidad solicitada y pedir punto decimal elevó los aciertos de 14 a 26 en las mismas 36 tareas de calibración.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+{\fontsize{26}{31}\selectfont\bfseries\color{ucblue} Qué acredita un acierto\par}
+{\notetype El verificador comprueba la unidad y admite un error relativo de hasta el 1\,\%. Para examinar también el razonamiento, seleccionamos al azar \auditsampled{} respuestas aceptadas. La revisión humana cubre \textbf{\auditreviewed{} de \auditsampled{}}.\par}
+\end{minipage}
+\end{minipage}}\par}
+\end{document}

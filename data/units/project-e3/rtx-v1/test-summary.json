@@ -1,0 +1,3426 @@
+{
+  "control": {
+    "all": {
+      "tasks": 360,
+      "responses": 1440,
+      "n": 4,
+      "statuses": {
+        "correct": 1001,
+        "numeric": 418,
+        "unparsed": 21
+      },
+      "coverage": 0.9854166666666667,
+      "pass_at_k": {
+        "1": 0.6951388888888889,
+        "3": 0.8409722222222222
+      },
+      "equivalent_si_rate": 0.6951388888888889,
+      "requested_unit_rate": 0.9854166666666667,
+      "pass_at_k_upper_bound": {
+        "1": 0.7097222222222223,
+        "3": 0.8555555555555555
+      },
+      "backend_incomplete": 0,
+      "truncated": 4
+    },
+    "family": {
+      "density": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 164,
+          "numeric": 70,
+          "unparsed": 6
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.6833333333333333,
+          "3": 0.8916666666666667
+        },
+        "equivalent_si_rate": 0.6833333333333333,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.7083333333333334,
+          "3": 0.8958333333333334
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 187,
+          "unparsed": 4,
+          "numeric": 49
+        },
+        "coverage": 0.9833333333333333,
+        "pass_at_k": {
+          "1": 0.7791666666666667,
+          "3": 0.9291666666666667
+        },
+        "equivalent_si_rate": 0.7791666666666667,
+        "requested_unit_rate": 0.9833333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.7958333333333333,
+          "3": 0.9416666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 89,
+          "numeric": 143,
+          "unparsed": 8
+        },
+        "coverage": 0.9666666666666667,
+        "pass_at_k": {
+          "1": 0.37083333333333335,
+          "3": 0.5458333333333333
+        },
+        "equivalent_si_rate": 0.37083333333333335,
+        "requested_unit_rate": 0.9666666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.4041666666666667,
+          "3": 0.6166666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 4
+      },
+      "pressure": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 162,
+          "numeric": 77,
+          "unparsed": 1
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.675,
+          "3": 0.825
+        },
+        "equivalent_si_rate": 0.675,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.6791666666666667,
+          "3": 0.825
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 205,
+          "numeric": 33,
+          "unparsed": 2
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.8541666666666666,
+          "3": 0.9666666666666667
+        },
+        "equivalent_si_rate": 0.8541666666666666,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.9666666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 194,
+          "numeric": 46
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8083333333333333,
+          "3": 0.8875
+        },
+        "equivalent_si_rate": 0.8083333333333333,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8083333333333333,
+          "3": 0.8875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 389,
+          "unparsed": 11,
+          "numeric": 80
+        },
+        "coverage": 0.9770833333333333,
+        "pass_at_k": {
+          "1": 0.8104166666666667,
+          "3": 0.9145833333333333
+        },
+        "equivalent_si_rate": 0.8104166666666667,
+        "requested_unit_rate": 0.9770833333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.8333333333333334,
+          "3": 0.9208333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "hard": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 222,
+          "numeric": 252,
+          "unparsed": 6
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.4625,
+          "3": 0.675
+        },
+        "equivalent_si_rate": 0.4625,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.475,
+          "3": 0.7041666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "medium": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 390,
+          "numeric": 86,
+          "unparsed": 4
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.8125,
+          "3": 0.9333333333333333
+        },
+        "equivalent_si_rate": 0.8125,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.8208333333333333,
+          "3": 0.9416666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "structure": {
+      "direct": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 515,
+          "numeric": 190,
+          "unparsed": 15
+        },
+        "coverage": 0.9791666666666666,
+        "pass_at_k": {
+          "1": 0.7152777777777778,
+          "3": 0.85
+        },
+        "equivalent_si_rate": 0.7152777777777778,
+        "requested_unit_rate": 0.9791666666666666,
+        "pass_at_k_upper_bound": {
+          "1": 0.7361111111111112,
+          "3": 0.8638888888888889
+        },
+        "backend_incomplete": 0,
+        "truncated": 4
+      },
+      "sum": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 486,
+          "numeric": 228,
+          "unparsed": 6
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.675,
+          "3": 0.8319444444444445
+        },
+        "equivalent_si_rate": 0.675,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.6833333333333333,
+          "3": 0.8472222222222222
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "family_level": {
+      "density/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 62,
+          "unparsed": 4,
+          "numeric": 14
+        },
+        "coverage": 0.95,
+        "pass_at_k": {
+          "1": 0.775,
+          "3": 0.9375
+        },
+        "equivalent_si_rate": 0.775,
+        "requested_unit_rate": 0.95,
+        "pass_at_k_upper_bound": {
+          "1": 0.825,
+          "3": 0.9375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 39,
+          "correct": 40,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.5,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.5,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.5125,
+          "3": 0.8125
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 62,
+          "numeric": 17,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.775,
+          "3": 0.9375
+        },
+        "equivalent_si_rate": 0.775,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7875,
+          "3": 0.9375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 72,
+          "unparsed": 3,
+          "numeric": 5
+        },
+        "coverage": 0.9625,
+        "pass_at_k": {
+          "1": 0.9,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.9,
+        "requested_unit_rate": 0.9625,
+        "pass_at_k_upper_bound": {
+          "1": 0.9375,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 46,
+          "numeric": 34
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.575,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.575,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.575,
+          "3": 0.8375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 69,
+          "numeric": 10,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.8625,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.8625,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.875,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 43,
+          "numeric": 36,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.5375,
+          "3": 0.7625
+        },
+        "equivalent_si_rate": 0.5375,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.55,
+          "3": 0.7625
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "luminosity/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 74,
+          "correct": 1,
+          "unparsed": 5
+        },
+        "coverage": 0.9375,
+        "pass_at_k": {
+          "1": 0.0125,
+          "3": 0.0375
+        },
+        "equivalent_si_rate": 0.0125,
+        "requested_unit_rate": 0.9375,
+        "pass_at_k_upper_bound": {
+          "1": 0.075,
+          "3": 0.2
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "luminosity/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 45,
+          "numeric": 33,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.5875,
+          "3": 0.8875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 59,
+          "numeric": 20,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.7375,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.7375,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.75,
+          "3": 0.8375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 44,
+          "numeric": 36
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.55,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.55,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.55,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 59,
+          "numeric": 21
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.7375,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.7375,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.7375,
+          "3": 0.8375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 75,
+          "unparsed": 2,
+          "numeric": 3
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.9375,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9375,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.9625,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 52,
+          "numeric": 28
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.65,
+          "3": 0.9
+        },
+        "equivalent_si_rate": 0.65,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.65,
+          "3": 0.9
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 78,
+          "numeric": 2
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.975,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 78,
+          "numeric": 2
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.975,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 41,
+          "correct": 39
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.4875,
+          "3": 0.675
+        },
+        "equivalent_si_rate": 0.4875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.4875,
+          "3": 0.675
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 77,
+          "numeric": 3
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9625,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.9625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9625,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "sft": {
+    "all": {
+      "tasks": 360,
+      "responses": 1440,
+      "n": 4,
+      "statuses": {
+        "correct": 1100,
+        "numeric": 325,
+        "unparsed": 15
+      },
+      "coverage": 0.9895833333333334,
+      "pass_at_k": {
+        "1": 0.7638888888888888,
+        "3": 0.8729166666666667
+      },
+      "equivalent_si_rate": 0.7638888888888888,
+      "requested_unit_rate": 0.9895833333333334,
+      "pass_at_k_upper_bound": {
+        "1": 0.7743055555555556,
+        "3": 0.8881944444444444
+      },
+      "backend_incomplete": 0,
+      "truncated": 0
+    },
+    "family": {
+      "density": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 222,
+          "numeric": 17,
+          "unparsed": 1
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 0.9708333333333333
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.9291666666666667,
+          "3": 0.9708333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 141,
+          "numeric": 96,
+          "unparsed": 3
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.5875,
+          "3": 0.8041666666666667
+        },
+        "equivalent_si_rate": 0.5875,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.6,
+          "3": 0.8166666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 172,
+          "correct": 59,
+          "unparsed": 9
+        },
+        "coverage": 0.9625,
+        "pass_at_k": {
+          "1": 0.24583333333333332,
+          "3": 0.4791666666666667
+        },
+        "equivalent_si_rate": 0.24583333333333332,
+        "requested_unit_rate": 0.9625,
+        "pass_at_k_upper_bound": {
+          "1": 0.2833333333333333,
+          "3": 0.5583333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 227,
+          "numeric": 13
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9458333333333333,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9458333333333333,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9458333333333333,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 228,
+          "numeric": 12
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.95,
+          "3": 0.9916666666666667
+        },
+        "equivalent_si_rate": 0.95,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.95,
+          "3": 0.9916666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 223,
+          "numeric": 15,
+          "unparsed": 2
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.9291666666666667,
+          "3": 0.9916666666666667
+        },
+        "equivalent_si_rate": 0.9291666666666667,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.9375,
+          "3": 0.9916666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 408,
+          "numeric": 70,
+          "unparsed": 2
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.85,
+          "3": 0.9395833333333333
+        },
+        "equivalent_si_rate": 0.85,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.8541666666666666,
+          "3": 0.9395833333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "hard": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 300,
+          "numeric": 172,
+          "unparsed": 8
+        },
+        "coverage": 0.9833333333333333,
+        "pass_at_k": {
+          "1": 0.625,
+          "3": 0.7375
+        },
+        "equivalent_si_rate": 0.625,
+        "requested_unit_rate": 0.9833333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.6416666666666667,
+          "3": 0.7770833333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "medium": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 392,
+          "numeric": 83,
+          "unparsed": 5
+        },
+        "coverage": 0.9895833333333334,
+        "pass_at_k": {
+          "1": 0.8166666666666667,
+          "3": 0.9416666666666667
+        },
+        "equivalent_si_rate": 0.8166666666666667,
+        "requested_unit_rate": 0.9895833333333334,
+        "pass_at_k_upper_bound": {
+          "1": 0.8270833333333333,
+          "3": 0.9479166666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "structure": {
+      "direct": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 565,
+          "numeric": 147,
+          "unparsed": 8
+        },
+        "coverage": 0.9888888888888889,
+        "pass_at_k": {
+          "1": 0.7847222222222222,
+          "3": 0.8916666666666667
+        },
+        "equivalent_si_rate": 0.7847222222222222,
+        "requested_unit_rate": 0.9888888888888889,
+        "pass_at_k_upper_bound": {
+          "1": 0.7958333333333333,
+          "3": 0.9097222222222222
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "sum": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 535,
+          "numeric": 178,
+          "unparsed": 7
+        },
+        "coverage": 0.9902777777777778,
+        "pass_at_k": {
+          "1": 0.7430555555555556,
+          "3": 0.8541666666666666
+        },
+        "equivalent_si_rate": 0.7430555555555556,
+        "requested_unit_rate": 0.9902777777777778,
+        "pass_at_k_upper_bound": {
+          "1": 0.7527777777777778,
+          "3": 0.8666666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "family_level": {
+      "density/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 79,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9875,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 1.0,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 69,
+          "numeric": 11
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8625,
+          "3": 0.925
+        },
+        "equivalent_si_rate": 0.8625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.925
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 74,
+          "numeric": 6
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.925,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 66,
+          "numeric": 14
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.825,
+          "3": 0.9625
+        },
+        "equivalent_si_rate": 0.825,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.825,
+          "3": 0.9625
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 20,
+          "numeric": 58,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.25,
+          "3": 0.5375
+        },
+        "equivalent_si_rate": 0.25,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.275,
+          "3": 0.575
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 55,
+          "numeric": 24,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.6875,
+          "3": 0.9125
+        },
+        "equivalent_si_rate": 0.6875,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7,
+          "3": 0.9125
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 51,
+          "correct": 29
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.3625,
+          "3": 0.675
+        },
+        "equivalent_si_rate": 0.3625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.3625,
+          "3": 0.675
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 74,
+          "unparsed": 6
+        },
+        "coverage": 0.925,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.925,
+        "pass_at_k_upper_bound": {
+          "1": 0.075,
+          "3": 0.2
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 30,
+          "unparsed": 3,
+          "numeric": 47
+        },
+        "coverage": 0.9625,
+        "pass_at_k": {
+          "1": 0.375,
+          "3": 0.7625
+        },
+        "equivalent_si_rate": 0.375,
+        "requested_unit_rate": 0.9625,
+        "pass_at_k_upper_bound": {
+          "1": 0.4125,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 78,
+          "numeric": 2
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.975,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 71,
+          "numeric": 9
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8875,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.8875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8875,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 78,
+          "numeric": 2
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.975,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 1.0,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 1.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 1.0,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 69,
+          "numeric": 11
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8625,
+          "3": 0.975
+        },
+        "equivalent_si_rate": 0.8625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.975
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 79,
+          "numeric": 1
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 76,
+          "numeric": 3,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.95,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.95,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.9625,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 71,
+          "numeric": 9
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8875,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.8875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8875,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 76,
+          "numeric": 3,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.95,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.95,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.9625,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "grpo": {
+    "all": {
+      "tasks": 360,
+      "responses": 1440,
+      "n": 4,
+      "statuses": {
+        "correct": 1003,
+        "numeric": 414,
+        "unparsed": 23
+      },
+      "coverage": 0.9840277777777777,
+      "pass_at_k": {
+        "1": 0.6965277777777777,
+        "3": 0.8465277777777778
+      },
+      "equivalent_si_rate": 0.6965277777777777,
+      "requested_unit_rate": 0.9840277777777777,
+      "pass_at_k_upper_bound": {
+        "1": 0.7125,
+        "3": 0.8652777777777778
+      },
+      "backend_incomplete": 0,
+      "truncated": 6
+    },
+    "family": {
+      "density": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 174,
+          "numeric": 60,
+          "unparsed": 6
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.725,
+          "3": 0.9125
+        },
+        "equivalent_si_rate": 0.725,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.75,
+          "3": 0.925
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 185,
+          "unparsed": 3,
+          "numeric": 52
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.7708333333333334,
+          "3": 0.9166666666666666
+        },
+        "equivalent_si_rate": 0.7708333333333334,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7833333333333333,
+          "3": 0.9291666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 90,
+          "numeric": 143,
+          "unparsed": 7
+        },
+        "coverage": 0.9708333333333333,
+        "pass_at_k": {
+          "1": 0.375,
+          "3": 0.5791666666666667
+        },
+        "equivalent_si_rate": 0.375,
+        "requested_unit_rate": 0.9708333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.4041666666666667,
+          "3": 0.6583333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 5
+      },
+      "pressure": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 161,
+          "numeric": 76,
+          "unparsed": 3
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.6708333333333333,
+          "3": 0.8125
+        },
+        "equivalent_si_rate": 0.6708333333333333,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.6833333333333333,
+          "3": 0.8166666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "speed": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 203,
+          "numeric": 33,
+          "unparsed": 4
+        },
+        "coverage": 0.9833333333333333,
+        "pass_at_k": {
+          "1": 0.8458333333333333,
+          "3": 0.975
+        },
+        "equivalent_si_rate": 0.8458333333333333,
+        "requested_unit_rate": 0.9833333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.9791666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 190,
+          "numeric": 50
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.7916666666666666,
+          "3": 0.8833333333333333
+        },
+        "equivalent_si_rate": 0.7916666666666666,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.7916666666666666,
+          "3": 0.8833333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 390,
+          "unparsed": 9,
+          "numeric": 81
+        },
+        "coverage": 0.98125,
+        "pass_at_k": {
+          "1": 0.8125,
+          "3": 0.9291666666666667
+        },
+        "equivalent_si_rate": 0.8125,
+        "requested_unit_rate": 0.98125,
+        "pass_at_k_upper_bound": {
+          "1": 0.83125,
+          "3": 0.9354166666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "hard": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 227,
+          "numeric": 242,
+          "unparsed": 11
+        },
+        "coverage": 0.9770833333333333,
+        "pass_at_k": {
+          "1": 0.47291666666666665,
+          "3": 0.6833333333333333
+        },
+        "equivalent_si_rate": 0.47291666666666665,
+        "requested_unit_rate": 0.9770833333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.49583333333333335,
+          "3": 0.7291666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 6
+      },
+      "medium": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 386,
+          "numeric": 91,
+          "unparsed": 3
+        },
+        "coverage": 0.99375,
+        "pass_at_k": {
+          "1": 0.8041666666666667,
+          "3": 0.9270833333333334
+        },
+        "equivalent_si_rate": 0.8041666666666667,
+        "requested_unit_rate": 0.99375,
+        "pass_at_k_upper_bound": {
+          "1": 0.8104166666666667,
+          "3": 0.93125
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "structure": {
+      "direct": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 522,
+          "numeric": 181,
+          "unparsed": 17
+        },
+        "coverage": 0.9763888888888889,
+        "pass_at_k": {
+          "1": 0.725,
+          "3": 0.8444444444444444
+        },
+        "equivalent_si_rate": 0.725,
+        "requested_unit_rate": 0.9763888888888889,
+        "pass_at_k_upper_bound": {
+          "1": 0.7486111111111111,
+          "3": 0.8736111111111111
+        },
+        "backend_incomplete": 0,
+        "truncated": 5
+      },
+      "sum": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 481,
+          "numeric": 233,
+          "unparsed": 6
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.6680555555555555,
+          "3": 0.8486111111111111
+        },
+        "equivalent_si_rate": 0.6680555555555555,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.6763888888888889,
+          "3": 0.8569444444444444
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      }
+    },
+    "family_level": {
+      "density/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 67,
+          "unparsed": 2,
+          "numeric": 11
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.8375,
+          "3": 0.975
+        },
+        "equivalent_si_rate": 0.8375,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.975
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 35,
+          "correct": 43,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.5375,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.5375,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.5625,
+          "3": 0.8625
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 64,
+          "numeric": 14,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.8,
+          "3": 0.925
+        },
+        "equivalent_si_rate": 0.8,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.825,
+          "3": 0.9375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 71,
+          "unparsed": 3,
+          "numeric": 6
+        },
+        "coverage": 0.9625,
+        "pass_at_k": {
+          "1": 0.8875,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.8875,
+        "requested_unit_rate": 0.9625,
+        "pass_at_k_upper_bound": {
+          "1": 0.925,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 45,
+          "numeric": 35
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.5625,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 69,
+          "numeric": 11
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8625,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.8625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 45,
+          "numeric": 35
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.8625
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.5625,
+          "3": 0.8625
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 72,
+          "unparsed": 7,
+          "correct": 1
+        },
+        "coverage": 0.9125,
+        "pass_at_k": {
+          "1": 0.0125,
+          "3": 0.0375
+        },
+        "equivalent_si_rate": 0.0125,
+        "requested_unit_rate": 0.9125,
+        "pass_at_k_upper_bound": {
+          "1": 0.1,
+          "3": 0.275
+        },
+        "backend_incomplete": 0,
+        "truncated": 5
+      },
+      "luminosity/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 36,
+          "correct": 44
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.55,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.55,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.55,
+          "3": 0.8375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 56,
+          "numeric": 23,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.7,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.7,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7125,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 45,
+          "numeric": 34,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.575,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "pressure/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 60,
+          "numeric": 19,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.75,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.75,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7625,
+          "3": 0.85
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 75,
+          "unparsed": 3,
+          "numeric": 2
+        },
+        "coverage": 0.9625,
+        "pass_at_k": {
+          "1": 0.9375,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9375,
+        "requested_unit_rate": 0.9625,
+        "pass_at_k_upper_bound": {
+          "1": 0.975,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 54,
+          "numeric": 25,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.675,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.675,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.6875,
+          "3": 0.9625
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 74,
+          "numeric": 6
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 0.975
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.925,
+          "3": 0.975
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 76,
+          "numeric": 4
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.95,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.95,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.95,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 41,
+          "correct": 39
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.4875,
+          "3": 0.675
+        },
+        "equivalent_si_rate": 0.4875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.4875,
+          "3": 0.675
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 75,
+          "numeric": 5
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9375,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.9375,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9375,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "sft-grpo": {
+    "all": {
+      "tasks": 360,
+      "responses": 1440,
+      "n": 4,
+      "statuses": {
+        "correct": 1066,
+        "numeric": 369,
+        "unparsed": 5
+      },
+      "coverage": 0.9965277777777778,
+      "pass_at_k": {
+        "1": 0.7402777777777778,
+        "3": 0.8791666666666667
+      },
+      "equivalent_si_rate": 0.7402777777777778,
+      "requested_unit_rate": 0.9965277777777778,
+      "pass_at_k_upper_bound": {
+        "1": 0.74375,
+        "3": 0.8833333333333333
+      },
+      "backend_incomplete": 0,
+      "truncated": 3
+    },
+    "family": {
+      "density": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 229,
+          "numeric": 11
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9541666666666667,
+          "3": 0.9833333333333333
+        },
+        "equivalent_si_rate": 0.9541666666666667,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9541666666666667,
+          "3": 0.9833333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 135,
+          "unparsed": 3,
+          "numeric": 102
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.575,
+          "3": 0.85
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "luminosity": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 79,
+          "numeric": 160,
+          "unparsed": 1
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.32916666666666666,
+          "3": 0.5458333333333333
+        },
+        "equivalent_si_rate": 0.32916666666666666,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.3333333333333333,
+          "3": 0.5583333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 207,
+          "numeric": 33
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8625,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.8625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.95
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 210,
+          "numeric": 30
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.875,
+          "3": 0.9791666666666666
+        },
+        "equivalent_si_rate": 0.875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.875,
+          "3": 0.9791666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 206,
+          "numeric": 33,
+          "unparsed": 1
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.8583333333333333,
+          "3": 0.9791666666666666
+        },
+        "equivalent_si_rate": 0.8583333333333333,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.8625,
+          "3": 0.9791666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 406,
+          "unparsed": 2,
+          "numeric": 72
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.8458333333333333,
+          "3": 0.9416666666666667
+        },
+        "equivalent_si_rate": 0.8458333333333333,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.85,
+          "3": 0.9416666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "hard": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 270,
+          "numeric": 209,
+          "unparsed": 1
+        },
+        "coverage": 0.9979166666666667,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.7541666666666667
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 0.9979166666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.5645833333333333,
+          "3": 0.7604166666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "medium": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 390,
+          "numeric": 88,
+          "unparsed": 2
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.8125,
+          "3": 0.9416666666666667
+        },
+        "equivalent_si_rate": 0.8125,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.8166666666666667,
+          "3": 0.9479166666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 2
+      }
+    },
+    "structure": {
+      "direct": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 529,
+          "numeric": 188,
+          "unparsed": 3
+        },
+        "coverage": 0.9958333333333333,
+        "pass_at_k": {
+          "1": 0.7347222222222223,
+          "3": 0.8875
+        },
+        "equivalent_si_rate": 0.7347222222222223,
+        "requested_unit_rate": 0.9958333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.7388888888888889,
+          "3": 0.8916666666666667
+        },
+        "backend_incomplete": 0,
+        "truncated": 2
+      },
+      "sum": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 537,
+          "numeric": 181,
+          "unparsed": 2
+        },
+        "coverage": 0.9972222222222222,
+        "pass_at_k": {
+          "1": 0.7458333333333333,
+          "3": 0.8708333333333333
+        },
+        "equivalent_si_rate": 0.7458333333333333,
+        "requested_unit_rate": 0.9972222222222222,
+        "pass_at_k_upper_bound": {
+          "1": 0.7486111111111111,
+          "3": 0.875
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      }
+    },
+    "family_level": {
+      "density/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 79,
+          "numeric": 1
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 74,
+          "numeric": 6
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.925,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 76,
+          "numeric": 4
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.95,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.95,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.95,
+          "3": 0.95
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 62,
+          "unparsed": 1,
+          "numeric": 17
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.775,
+          "3": 0.9
+        },
+        "equivalent_si_rate": 0.775,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.7875,
+          "3": 0.9
+        },
+        "backend_incomplete": 0,
+        "truncated": 1
+      },
+      "energy/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 28,
+          "numeric": 52
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.35,
+          "3": 0.7375
+        },
+        "equivalent_si_rate": 0.35,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.35,
+          "3": 0.7375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 45,
+          "numeric": 33,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.5625,
+          "3": 0.875
+        },
+        "equivalent_si_rate": 0.5625,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.5875,
+          "3": 0.9125
+        },
+        "backend_incomplete": 0,
+        "truncated": 2
+      },
+      "luminosity/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 37,
+          "numeric": 43
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.4625,
+          "3": 0.8
+        },
+        "equivalent_si_rate": 0.4625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.4625,
+          "3": 0.8
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 79,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.0125,
+          "3": 0.0375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 42,
+          "numeric": 38
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.525,
+          "3": 0.8375
+        },
+        "equivalent_si_rate": 0.525,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.525,
+          "3": 0.8375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 74,
+          "numeric": 6
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 0.95
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.925,
+          "3": 0.95
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 62,
+          "numeric": 18
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.775,
+          "3": 0.9125
+        },
+        "equivalent_si_rate": 0.775,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.775,
+          "3": 0.9125
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 71,
+          "numeric": 9
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.8875,
+          "3": 0.9875
+        },
+        "equivalent_si_rate": 0.8875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.8875,
+          "3": 0.9875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 1.0,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 1.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 1.0,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 51,
+          "numeric": 29
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.6375,
+          "3": 0.9375
+        },
+        "equivalent_si_rate": 0.6375,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.6375,
+          "3": 0.9375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 79,
+          "numeric": 1
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9875,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 74,
+          "numeric": 5,
+          "unparsed": 1
+        },
+        "coverage": 0.9875,
+        "pass_at_k": {
+          "1": 0.925,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.925,
+        "requested_unit_rate": 0.9875,
+        "pass_at_k_upper_bound": {
+          "1": 0.9375,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 25,
+          "correct": 55
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.6875,
+          "3": 0.9375
+        },
+        "equivalent_si_rate": 0.6875,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.6875,
+          "3": 0.9375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 77,
+          "numeric": 3
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.9625,
+          "3": 1.0
+        },
+        "equivalent_si_rate": 0.9625,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.9625,
+          "3": 1.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "dpo": {
+    "all": {
+      "tasks": 360,
+      "responses": 1440,
+      "n": 4,
+      "statuses": {
+        "correct": 40,
+        "numeric": 1326,
+        "unparsed": 74
+      },
+      "coverage": 0.9486111111111111,
+      "pass_at_k": {
+        "1": 0.027777777777777776,
+        "3": 0.03194444444444444
+      },
+      "equivalent_si_rate": 0.027777777777777776,
+      "requested_unit_rate": 0.9486111111111111,
+      "pass_at_k_upper_bound": {
+        "1": 0.07916666666666666,
+        "3": 0.10069444444444445
+      },
+      "backend_incomplete": 0,
+      "truncated": 3
+    },
+    "family": {
+      "density": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 224,
+          "correct": 14,
+          "unparsed": 2
+        },
+        "coverage": 0.9916666666666667,
+        "pass_at_k": {
+          "1": 0.058333333333333334,
+          "3": 0.06666666666666667
+        },
+        "equivalent_si_rate": 0.058333333333333334,
+        "requested_unit_rate": 0.9916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.06666666666666667,
+          "3": 0.08333333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 236,
+          "unparsed": 4
+        },
+        "coverage": 0.9833333333333333,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.9833333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.016666666666666666,
+          "3": 0.016666666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 223,
+          "unparsed": 17
+        },
+        "coverage": 0.9291666666666667,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.9291666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.07083333333333333,
+          "3": 0.10833333333333334
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "pressure": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 211,
+          "correct": 8,
+          "unparsed": 21
+        },
+        "coverage": 0.9125,
+        "pass_at_k": {
+          "1": 0.03333333333333333,
+          "3": 0.03333333333333333
+        },
+        "equivalent_si_rate": 0.03333333333333333,
+        "requested_unit_rate": 0.9125,
+        "pass_at_k_upper_bound": {
+          "1": 0.12083333333333333,
+          "3": 0.14166666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "correct": 17,
+          "numeric": 219,
+          "unparsed": 4
+        },
+        "coverage": 0.9833333333333333,
+        "pass_at_k": {
+          "1": 0.07083333333333333,
+          "3": 0.07916666666666666
+        },
+        "equivalent_si_rate": 0.07083333333333333,
+        "requested_unit_rate": 0.9833333333333333,
+        "pass_at_k_upper_bound": {
+          "1": 0.0875,
+          "3": 0.09583333333333334
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage": {
+        "tasks": 60,
+        "responses": 240,
+        "n": 4,
+        "statuses": {
+          "numeric": 213,
+          "unparsed": 26,
+          "correct": 1
+        },
+        "coverage": 0.8916666666666666,
+        "pass_at_k": {
+          "1": 0.004166666666666667,
+          "3": 0.0125
+        },
+        "equivalent_si_rate": 0.004166666666666667,
+        "requested_unit_rate": 0.8916666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.1125,
+          "3": 0.15833333333333333
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "correct": 38,
+          "numeric": 415,
+          "unparsed": 27
+        },
+        "coverage": 0.94375,
+        "pass_at_k": {
+          "1": 0.07916666666666666,
+          "3": 0.0875
+        },
+        "equivalent_si_rate": 0.07916666666666666,
+        "requested_unit_rate": 0.94375,
+        "pass_at_k_upper_bound": {
+          "1": 0.13541666666666666,
+          "3": 0.16666666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "hard": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "numeric": 459,
+          "unparsed": 19,
+          "correct": 2
+        },
+        "coverage": 0.9604166666666667,
+        "pass_at_k": {
+          "1": 0.004166666666666667,
+          "3": 0.008333333333333333
+        },
+        "equivalent_si_rate": 0.004166666666666667,
+        "requested_unit_rate": 0.9604166666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.04375,
+          "3": 0.05625
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "medium": {
+        "tasks": 120,
+        "responses": 480,
+        "n": 4,
+        "statuses": {
+          "numeric": 452,
+          "unparsed": 28
+        },
+        "coverage": 0.9416666666666667,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.9416666666666667,
+        "pass_at_k_upper_bound": {
+          "1": 0.058333333333333334,
+          "3": 0.07916666666666666
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      }
+    },
+    "structure": {
+      "direct": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "correct": 37,
+          "numeric": 668,
+          "unparsed": 15
+        },
+        "coverage": 0.9791666666666666,
+        "pass_at_k": {
+          "1": 0.05138888888888889,
+          "3": 0.05416666666666667
+        },
+        "equivalent_si_rate": 0.05138888888888889,
+        "requested_unit_rate": 0.9791666666666666,
+        "pass_at_k_upper_bound": {
+          "1": 0.07222222222222222,
+          "3": 0.0763888888888889
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "sum": {
+        "tasks": 180,
+        "responses": 720,
+        "n": 4,
+        "statuses": {
+          "numeric": 658,
+          "unparsed": 59,
+          "correct": 3
+        },
+        "coverage": 0.9180555555555555,
+        "pass_at_k": {
+          "1": 0.004166666666666667,
+          "3": 0.009722222222222222
+        },
+        "equivalent_si_rate": 0.004166666666666667,
+        "requested_unit_rate": 0.9180555555555555,
+        "pass_at_k_upper_bound": {
+          "1": 0.08611111111111111,
+          "3": 0.125
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    },
+    "family_level": {
+      "density/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 66,
+          "correct": 12,
+          "unparsed": 2
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.15,
+          "3": 0.15
+        },
+        "equivalent_si_rate": 0.15,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.175,
+          "3": 0.2
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 78,
+          "correct": 2
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.025,
+          "3": 0.05
+        },
+        "equivalent_si_rate": 0.025,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.025,
+          "3": 0.05
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "density/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "energy/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 76,
+          "unparsed": 4
+        },
+        "coverage": 0.95,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.95,
+        "pass_at_k_upper_bound": {
+          "1": 0.05,
+          "3": 0.05
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 73,
+          "unparsed": 7
+        },
+        "coverage": 0.9125,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.9125,
+        "pass_at_k_upper_bound": {
+          "1": 0.0875,
+          "3": 0.1375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 74,
+          "unparsed": 6
+        },
+        "coverage": 0.925,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.925,
+        "pass_at_k_upper_bound": {
+          "1": 0.075,
+          "3": 0.1
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "luminosity/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 76,
+          "unparsed": 4
+        },
+        "coverage": 0.95,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.95,
+        "pass_at_k_upper_bound": {
+          "1": 0.05,
+          "3": 0.0875
+        },
+        "backend_incomplete": 0,
+        "truncated": 3
+      },
+      "pressure/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 60,
+          "correct": 8,
+          "unparsed": 12
+        },
+        "coverage": 0.85,
+        "pass_at_k": {
+          "1": 0.1,
+          "3": 0.1
+        },
+        "equivalent_si_rate": 0.1,
+        "requested_unit_rate": 0.85,
+        "pass_at_k_upper_bound": {
+          "1": 0.25,
+          "3": 0.2875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 71,
+          "unparsed": 9
+        },
+        "coverage": 0.8875,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.8875,
+        "pass_at_k_upper_bound": {
+          "1": 0.1125,
+          "3": 0.1375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "pressure/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "correct": 17,
+          "numeric": 59,
+          "unparsed": 4
+        },
+        "coverage": 0.95,
+        "pass_at_k": {
+          "1": 0.2125,
+          "3": 0.2375
+        },
+        "equivalent_si_rate": 0.2125,
+        "requested_unit_rate": 0.95,
+        "pass_at_k_upper_bound": {
+          "1": 0.2625,
+          "3": 0.2875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "speed/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 80
+        },
+        "coverage": 1.0,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 1.0,
+        "pass_at_k_upper_bound": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/easy": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 77,
+          "unparsed": 2,
+          "correct": 1
+        },
+        "coverage": 0.975,
+        "pass_at_k": {
+          "1": 0.0125,
+          "3": 0.0375
+        },
+        "equivalent_si_rate": 0.0125,
+        "requested_unit_rate": 0.975,
+        "pass_at_k_upper_bound": {
+          "1": 0.0375,
+          "3": 0.0875
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/hard": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 76,
+          "unparsed": 4
+        },
+        "coverage": 0.95,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.95,
+        "pass_at_k_upper_bound": {
+          "1": 0.05,
+          "3": 0.05
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      },
+      "voltage/medium": {
+        "tasks": 20,
+        "responses": 80,
+        "n": 4,
+        "statuses": {
+          "numeric": 60,
+          "unparsed": 20
+        },
+        "coverage": 0.75,
+        "pass_at_k": {
+          "1": 0.0,
+          "3": 0.0
+        },
+        "equivalent_si_rate": 0.0,
+        "requested_unit_rate": 0.75,
+        "pass_at_k_upper_bound": {
+          "1": 0.25,
+          "3": 0.3375
+        },
+        "backend_incomplete": 0,
+        "truncated": 0
+      }
+    }
+  }
+}

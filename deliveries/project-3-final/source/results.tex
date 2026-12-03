@@ -1,0 +1,63 @@
+\newcommand{\testtable}{\begin{tabular}{lrrr}
+\toprule
+Estrategia & pass@1 & pass@3 & Tiempo (s) \\
+\midrule
+Base & 68,37 & 83,59 & 0,0 \\
+SFT & 74,97 & 82,96 & 1200,5 \\
+GRPO & 69,51 & 84,24 & 1215,3 \\
+SFT$\to$GRPO & 76,70 & 87,19 & 1213,1 \\
+DPO & 2,01 & 2,15 & 1201,6 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\leveltable}{\begin{tabular}{lrrr}
+\toprule
+Estrategia & Fácil & Medio & Difícil \\
+\midrule
+Base & 81,4/92,7 & 78,2/92,0 & 45,5/66,1 \\
+SFT & 81,0/90,2 & 76,8/84,8 & 67,1/73,9 \\
+GRPO & 81,0/92,6 & 80,5/93,9 & 47,0/66,2 \\
+SFT$\to$GRPO & 83,5/95,0 & 78,6/91,3 & 67,9/75,2 \\
+DPO & 5,2/5,6 & 0,0/0,0 & 0,8/0,8 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\validationtable}{\begin{tabular}{lrr}
+\toprule
+Estrategia & pass@1 & pass@3 \\
+\midrule
+GRPO & 70,00 & 85,83 \\
+SFT inicial (25 \%) & 77,50 & 87,50 \\
+SFT$\to$GRPO & 76,94 & 85,83 \\
+SFT inicial (50 \%) & 74,81 & 84,44 \\
+SFT$\to$GRPO (50 \%) & 77,04 & 87,22 \\
+SFT & 77,04 & 83,61 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\auditsampled}{148}
+\newcommand{\auditreviewed}{0}
+\newcommand{\testresults}{En H100 de Peteroa, el test reúne 360 tareas y 8 intentos por tarea y ruta.
+\begin{center}\testtable\end{center}
+Pass@1 y pass@3 en porcentaje. Los tiempos corresponden a entrenamiento acumulado.
+\begin{center}\leveltable\end{center}
+Cada celda de dificultad muestra pass@1/pass@3 en porcentaje.}
+\newcommand{\sensitivityresults}{Los cortes se compararon sobre validación completa con tres intentos.
+\begin{center}\validationtable\end{center}
+El cambio 50\,\% menos 25\,\% fue 0,09 puntos en pass@1 (IC 95\,\% de -2,50 a 2,59).}
+\newcommand{\posterresults}{En H100 de Peteroa, el test reúne 360 tareas y 8 intentos por tarea y ruta.
+\begin{center}\testtable\end{center}
+Pass@1 y pass@3 en porcentaje. Los tiempos corresponden a entrenamiento acumulado.}
+\newcommand{\postersensitivity}{El cambio 50\,\% menos 25\,\% fue 0,09 puntos en pass@1 (IC 95\,\% de -2,50 a 2,59).}
+\newcommand{\auditresults}{\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Estrategia & Revisados & Genuinos (\%) \\
+\midrule
+Base & 0/36 & Pendiente \\
+SFT & 0/34 & Pendiente \\
+GRPO & 0/36 & Pendiente \\
+SFT$\to$GRPO & 0/34 & Pendiente \\
+DPO & 0/8 & Pendiente \\
+\bottomrule
+\end{tabular}
+\end{center}
+Las proporciones se calculan por ruta cuando se completa su revisión. Sus límites cuentan los dictámenes inciertos como rechazos o como aciertos.}
+\newcommand{\conclusions}{El híbrido cambió el pass@1 en 7,19 puntos porcentuales frente a GRPO directo (IC 95\,\% de 4,48 a 9,90). El intervalo favorece al híbrido en las condiciones evaluadas. El mayor pass@1 observado fue el de SFT$\to$GRPO.}

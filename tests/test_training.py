@@ -14,17 +14,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare_e2 import audit
 from report_training import cumulative_tokens, paired_bootstrap, rollout_summary
 from run_e2 import checkpoints_at_fractions, execute, experiment
+from run_e3 import audit_sample, select_samples
 
 from challenge.derive import checked_run
 from challenge.evaluate import summarize
-from challenge.evaluate_hf import trim_generated, validate_hf_rows
+from challenge.evaluate_hf import (
+    check_evaluation_split,
+    trim_generated,
+    validate_hf_rows,
+)
 from challenge.generator import CATALOG, FAMILIES, generate
 from challenge.harness import check_dataset, freeze
+from challenge.models import read_rows, sha256
 from challenge.train import check_resume, grpo_rewards, tokenize_sft, validate_sft
 from challenge.verifier import MAX_CHARS, UNITS, extract_answer, load_tasks, verify
 
 
 class ProjectTests(unittest.TestCase):
+    def test_e3_requires_frozen_test_and_keeps_e2_guard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            test = Path(directory) / "test.jsonl"
+            test.write_text("frozen split")
+            with self.assertRaisesRegex(ValueError, "no se evalúa en E2"):
+                check_evaluation_split(test, None)
+            check_evaluation_split(test, sha256(test))
+            with self.assertRaisesRegex(ValueError, "ajeno al manifiesto"):
+                check_evaluation_split(test, "wrong digest")
+            with self.assertRaisesRegex(ValueError, "exige la partición"):
+                check_evaluation_split(test.with_name("eval.jsonl"), sha256(test))
+
+    def test_e3_bootstrap_and_audit_use_all_raw_samples(self):
+        tasks = generate(1, 1, families=("speed",))
+        labels = [{"task_id": task["id"], "sample_index": i, "status": "correct" if i == 0 else "numeric",
+                   "family": task["family"], "level": task["level"]} for task in tasks for i in range(4)]
+        estimate = paired_bootstrap(tasks, {"control": labels}, repetitions=100, samples=4)
+        self.assertEqual(estimate["routes"]["control"]["pass_at_k"], {"1": .25, "3": .75})
+        self.assertEqual([select_samples(t) for t in (1000, 5000, 8000, 10000, 16000)], [8, 6, 4, 3, 3])
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "sample.jsonl"
+            responses = [{**row, "completion": "respuesta guardada"} for row in labels]
+            audit_sample(tasks, labels, responses, "control", output)
+            samples = read_rows(output)
+            self.assertEqual(len(samples), 3)
+            self.assertTrue(all(r["sample_index"] == 0 and r["judgment"] is None for r in samples))
+            output.write_text("conservar revisión")
+            audit_sample(tasks, labels, responses, "control", output)
+            self.assertEqual(output.read_text(), "conservar revisión")
+
     def test_rollout_signal_recomputes_rewards_and_retains_unseen_cells(self):
         tasks = generate(1, 1, families=("speed",))
         task = tasks[0]

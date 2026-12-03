@@ -17,6 +17,8 @@ sandbox/
 # Checkpoints locales: versionar manifiestos/checksums, nunca pesos ni optimizador.
 data/units/project-e2/**/checkpoint-*/
 data/units/project-e2/**/final/
+data/units/project-e3/**/checkpoint-*/
+data/units/project-e3/**/final/
 *.safetensors
 *.pt
 *.pth

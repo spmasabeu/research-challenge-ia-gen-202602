@@ -1,0 +1,10 @@
+Calcula la densidad media; si hay m1 y m2, ambas masas ocupan juntas el volumen dado.
+Datos: m=39.6 kg; V=0.55 m^3
+Fórmula: rho=m/V. Usa pi=3.141592653589793.
+Equivalencias: 1 kg=1000 g; 1 m^3=1000 L; 1 g/cm^3=1000 kg/m^3.
+Expresa el resultado en kg/m^3. Explica en español los pasos en hasta 80 palabras. Termina con un único resultado, en JSON {"value": numero, "unit": "kg/m^3"} o cantidad y unidad. No des alternativas. Usa punto decimal, sin separadores de miles.
+
+Para calcular la densidad media, usamos la fórmula $ \rho = \frac{m}{V} $. Sustituyendo los valores dados: $ m = 39.6 \, \text{kg} $ y $ V = 0.55 \, \text{m}^3 $, obtenemos $ \rho = \frac{39.6}{0.55} = 72 $. 
+
+Resultado:  
+{"value": 72.0, "unit": "kg/m^3"}

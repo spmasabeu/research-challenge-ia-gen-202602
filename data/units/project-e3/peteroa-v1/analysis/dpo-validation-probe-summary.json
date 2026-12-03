@@ -1,0 +1,65 @@
+[
+  {
+    "checkpoint": "base",
+    "chosen_delta_mean": 0.0,
+    "rejected_delta_mean": 0.0,
+    "chosen_delta_median": 0.0,
+    "rejected_delta_median": 0.0,
+    "both_down": 0,
+    "margin_up": 0
+  },
+  {
+    "checkpoint": "checkpoint-10",
+    "chosen_delta_mean": 0.15,
+    "rejected_delta_mean": -0.29,
+    "chosen_delta_median": 0.16,
+    "rejected_delta_median": -0.4,
+    "both_down": 4,
+    "margin_up": 10
+  },
+  {
+    "checkpoint": "checkpoint-40",
+    "chosen_delta_mean": -1.64,
+    "rejected_delta_mean": -6.2,
+    "chosen_delta_median": -1.78,
+    "rejected_delta_median": -6.19,
+    "both_down": 7,
+    "margin_up": 11
+  },
+  {
+    "checkpoint": "checkpoint-100",
+    "chosen_delta_mean": -8.26,
+    "rejected_delta_mean": -22.3,
+    "chosen_delta_median": -8.24,
+    "rejected_delta_median": -18.62,
+    "both_down": 11,
+    "margin_up": 12
+  },
+  {
+    "checkpoint": "checkpoint-150",
+    "chosen_delta_mean": -18.31,
+    "rejected_delta_mean": -41.06,
+    "chosen_delta_median": -19.61,
+    "rejected_delta_median": -33.72,
+    "both_down": 12,
+    "margin_up": 12
+  },
+  {
+    "checkpoint": "checkpoint-300",
+    "chosen_delta_mean": -40.66,
+    "rejected_delta_mean": -72.99,
+    "chosen_delta_median": -40.61,
+    "rejected_delta_median": -61.67,
+    "both_down": 12,
+    "margin_up": 10
+  },
+  {
+    "checkpoint": "final",
+    "chosen_delta_mean": -89.26,
+    "rejected_delta_mean": -126.93,
+    "chosen_delta_median": -91.57,
+    "rejected_delta_median": -119.66,
+    "both_down": 12,
+    "margin_up": 10
+  }
+]

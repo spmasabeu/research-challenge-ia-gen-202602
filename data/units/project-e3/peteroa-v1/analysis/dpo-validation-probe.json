@@ -1,0 +1,1221 @@
+{
+  "precision": "CPU BF16, sin NF4",
+  "selection_seed": 7305,
+  "validation_responses": "7afd1e1ab1c91053f97ea81e0d61753dfb390ba2ebfe781b137e3947adb3ca4e",
+  "model": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "quantization": "nf4",
+    "method": "dpo",
+    "seed": 7303,
+    "max_steps": 10000,
+    "save_steps": 10,
+    "budget_seconds": 1200,
+    "group_size": 4,
+    "lora_rank": 8,
+    "learning_rate": 5e-05,
+    "max_length": 1536,
+    "max_completion_length": 512,
+    "beta": 0.1
+  },
+  "adapter_sha256": {
+    "checkpoint-10": "544302a1116e8f1f3e992149643b4325ebb6ed4f12e0d7250509d503ac6dff35",
+    "checkpoint-40": "cb745e41e448a38991515e5aa7c16dfd71c07d81acfc49fe2de6de0b7c90c8e1",
+    "checkpoint-100": "6570a30bd2ad90dcd6768027d4cc0b0bef28732413da4ab00727965bafbaf7c8",
+    "checkpoint-150": "838c8daceaf100463155845f77596881f195ebc3a5c86e314558ad39df51e0f3",
+    "checkpoint-300": "495bd198245870609ee5fda297edf47e97501623cdd4d8ef347fad89bb5a09fb",
+    "final": "5dbe480442adc6bc1ffb1624721cdd0da8c71816d0a379046db18a716979028b"
+  },
+  "sequence_logprobs": {
+    "base": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -11.742494583129883
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -52.934722900390625
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -23.484619140625
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -24.415056228637695
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -37.12339782714844
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -34.37047576904297
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -16.163623809814453
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -28.369308471679688
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -84.63417053222656
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -45.917747497558594
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -59.10930633544922
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -56.830322265625
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -53.316993713378906
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -13.264698028564453
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -51.423892974853516
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -43.48735809326172
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -64.46559143066406
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -43.11750030517578
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -67.07121276855469
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -23.81045150756836
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -20.719404220581055
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -39.20670700073242
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -46.17987823486328
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -48.99363708496094
+      }
+    ],
+    "checkpoint-10": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -11.259832382202148
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -53.081790924072266
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -22.35658073425293
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -23.99833106994629
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -37.94059753417969
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -35.631500244140625
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -16.658180236816406
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -28.127429962158203
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -83.07515716552734
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -46.849082946777344
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -59.1402587890625
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -58.463226318359375
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -53.78456497192383
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -13.63003921508789
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -50.455474853515625
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -43.812278747558594
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -62.997474670410156
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -41.822105407714844
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -67.89571380615234
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -25.419403076171875
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -21.19136619567871
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -37.394527435302734
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -46.10793685913086
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -50.7149543762207
+      }
+    ],
+    "checkpoint-40": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -9.692998886108398
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -54.76153564453125
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -22.031068801879883
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -29.008569717407227
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -42.662864685058594
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -42.47386932373047
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -21.22154998779297
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -25.8293399810791
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -86.62152862548828
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -54.96039581298828
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -61.62085723876953
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -54.24039077758789
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -59.27875518798828
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -20.025463104248047
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -53.62572479248047
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -50.995262145996094
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -63.262481689453125
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -49.052818298339844
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -72.37959289550781
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -33.30668258666992
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -26.832599639892578
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -47.09098815917969
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -47.74323654174805
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -55.417877197265625
+      }
+    ],
+    "checkpoint-100": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -12.690441131591797
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -96.00049591064453
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -23.449268341064453
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -45.92949676513672
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -48.283119201660156
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -48.52960968017578
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -27.24456214904785
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -32.56172561645508
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -89.48106384277344
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -65.26373291015625
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -71.77226257324219
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -61.005516052246094
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -85.35814666748047
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -28.786008834838867
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -65.97128295898438
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -85.17459869384766
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -69.94727325439453
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -58.7276611328125
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -78.06120300292969
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -45.537879943847656
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -35.55712127685547
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -57.1051025390625
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -58.66443634033203
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -65.76498413085938
+      }
+    ],
+    "checkpoint-150": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -17.31965446472168
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -130.1030731201172
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -35.01850509643555
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -61.27269744873047
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -56.02911376953125
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -57.22837829589844
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -33.38325500488281
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -39.28871154785156
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -105.88396453857422
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -82.26998901367188
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -83.94314575195312
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -68.98391723632812
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -108.54176330566406
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -41.10809326171875
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -76.21698760986328
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -134.0087432861328
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -82.76331329345703
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -74.21127319335938
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -87.39230346679688
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -64.05731201171875
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -46.679996490478516
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -68.70318603515625
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -68.31782531738281
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -79.8707504272461
+      }
+    ],
+    "checkpoint-300": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -22.115449905395508
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -191.19131469726562
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -57.200157165527344
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -92.96371459960938
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -68.47447967529297
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -71.31993103027344
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -39.706451416015625
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -54.708595275878906
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -145.14608764648438
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -102.24075317382812
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -104.7523193359375
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -91.91082000732422
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -153.77650451660156
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -58.81605529785156
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -107.32999420166016
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -205.62464904785156
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -125.23583984375
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -114.37461853027344
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -104.92352294921875
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -88.48368835449219
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -64.09446716308594
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -88.56857299804688
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -93.32334899902344
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -107.66950988769531
+      }
+    ],
+    "final": [
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -49.26222229003906
+      },
+      {
+        "family": "density",
+        "task_id": "6a32ac6b1931e43775d5-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -242.2801513671875
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -88.04544830322266
+      },
+      {
+        "family": "density",
+        "task_id": "e194d8768adcd3a5cd7e-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -146.3045196533203
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -93.66194152832031
+      },
+      {
+        "family": "energy",
+        "task_id": "d5493d459f00b6eedadf-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -113.0703125
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -76.25263977050781
+      },
+      {
+        "family": "energy",
+        "task_id": "368e6496dbb477eeeb22-easy",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -102.71458435058594
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -211.0196533203125
+      },
+      {
+        "family": "luminosity",
+        "task_id": "5cf54b19f3af7d942b09-medium",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -171.3155517578125
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -165.79827880859375
+      },
+      {
+        "family": "luminosity",
+        "task_id": "ac171dd48955e9151cc2-easy",
+        "label": "correct",
+        "sample_index": 2,
+        "logp": -140.51295471191406
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "numeric",
+        "sample_index": 0,
+        "logp": -198.79766845703125
+      },
+      {
+        "family": "pressure",
+        "task_id": "7a653431b713815410c8-medium",
+        "label": "correct",
+        "sample_index": 1,
+        "logp": -135.01953125
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -165.05422973632812
+      },
+      {
+        "family": "pressure",
+        "task_id": "d1dcf108e9a5e884080f-hard",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -291.14556884765625
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -181.27847290039062
+      },
+      {
+        "family": "speed",
+        "task_id": "73e072f1fd14fd574480-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -160.55360412597656
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -166.53627014160156
+      },
+      {
+        "family": "speed",
+        "task_id": "a7480052c5b5fb489f43-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -168.46665954589844
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -88.21121215820312
+      },
+      {
+        "family": "voltage",
+        "task_id": "4da9bcc45397f345c062-easy",
+        "label": "numeric",
+        "sample_index": 2,
+        "logp": -111.45703125
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "correct",
+        "sample_index": 0,
+        "logp": -155.14797973632812
+      },
+      {
+        "family": "voltage",
+        "task_id": "02afca54e672f6a6a822-hard",
+        "label": "numeric",
+        "sample_index": 1,
+        "logp": -162.54067993164062
+      }
+    ]
+  }
+}

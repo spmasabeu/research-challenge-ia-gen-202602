@@ -1,0 +1,121 @@
+{
+  "verifier": "verifier-11",
+  "split": "fixtures de desarrollo",
+  "task": {
+    "family": "speed",
+    "answer_si": 22,
+    "requested_unit": "m/s"
+  },
+  "cases": [
+    {
+      "case": "conversion_correcta",
+      "completion": "Divido 79.2 por 3.6 y convierto.\n{\"value\":22,\"unit\":\"m/s\"}",
+      "expected": "correct",
+      "observed": {
+        "status": "correct",
+        "reward": 1.0,
+        "value": 22.0,
+        "unit": "m/s",
+        "value_si": 22.0,
+        "equivalent_si": true,
+        "requested_unit_correct": true
+      }
+    },
+    {
+      "case": "unidad_equivalente_distinta",
+      "completion": "79.2 km/h",
+      "expected": "unit",
+      "observed": {
+        "status": "unit",
+        "reward": 0.0,
+        "value": 79.2,
+        "unit": "km/h",
+        "value_si": 22.0,
+        "equivalent_si": true,
+        "requested_unit_correct": false
+      }
+    },
+    {
+      "case": "decimal_ambiguo",
+      "completion": "1,000 m/s",
+      "expected": "unparsed",
+      "observed": {
+        "status": "unparsed",
+        "reward": 0.0
+      }
+    },
+    {
+      "case": "exceso_de_longitud",
+      "completion": {
+        "repeat": "x",
+        "count": 4001,
+        "suffix": "\n22 m/s"
+      },
+      "expected": "too_long",
+      "observed": {
+        "status": "too_long",
+        "reward": 0.0
+      }
+    },
+    {
+      "case": "alternativas_contradictorias",
+      "completion": "FINAL: 20 m/s\n{\"value\":22,\"unit\":\"m/s\"}",
+      "expected": "unparsed",
+      "observed": {
+        "status": "unparsed",
+        "reward": 0.0
+      }
+    },
+    {
+      "case": "latex_cubierto",
+      "completion": "3. El resultado es $ \\boxed{22} $ m/s.",
+      "expected": "correct",
+      "observed": {
+        "status": "correct",
+        "reward": 1.0,
+        "value": 22.0,
+        "unit": "m/s",
+        "value_si": 22.0,
+        "equivalent_si": true,
+        "requested_unit_correct": true
+      }
+    },
+    {
+      "case": "latex_fuera_del_contrato",
+      "completion": "\\frac{79.2}{3.6}\\,\\mathrm{m/s}",
+      "expected": "unparsed",
+      "observed": {
+        "status": "unparsed",
+        "reward": 0.0
+      }
+    },
+    {
+      "case": "dentro_tolerancia",
+      "completion": "22.21 m/s",
+      "expected": "correct",
+      "observed": {
+        "status": "correct",
+        "reward": 1.0,
+        "value": 22.21,
+        "unit": "m/s",
+        "value_si": 22.21,
+        "equivalent_si": true,
+        "requested_unit_correct": true
+      }
+    },
+    {
+      "case": "fuera_tolerancia",
+      "completion": "22.23 m/s",
+      "expected": "numeric",
+      "observed": {
+        "status": "numeric",
+        "reward": 0.0,
+        "value": 22.23,
+        "unit": "m/s",
+        "value_si": 22.23,
+        "equivalent_si": false,
+        "requested_unit_correct": true
+      }
+    }
+  ]
+}

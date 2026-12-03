@@ -1,0 +1,569 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage{nips01e}
+% La plantilla del curso reserva cinco pulgadas para una sola columna.
+\usepackage[margin=.78in,columnsep=.28in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,amsmath,booktabs,listings,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,babel}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ucblue}{HTML}{002F5F}
+\input{results}
+\title{\begin{minipage}[c]{.84\textwidth}\centering ¿Conviene iniciar GRPO con ajuste supervisado?\\
+\large Razonamiento con unidades bajo un presupuesto fijo de GPU\end{minipage}\hfill
+\begin{minipage}[c]{.12\textwidth}\centering\colorbox{ucblue}{\includegraphics[width=.87\linewidth]{../template_poster_paper/su_logo/UC BLANCO-01.png}}\end{minipage}}
+\author{Fernando Fajardo, Sebastian Palma, Benjamin Prieto y Rodrigo Ugarte\\
+Pontificia Universidad Católica de Chile \enspace$\cdot$\enspace IIC-3694}
+\hypersetup{pdftitle={¿Conviene iniciar GRPO con ajuste supervisado?},
+pdfauthor={Fernando Fajardo, Sebastian Palma, Benjamin Prieto y Rodrigo Ugarte}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+keepspaces=true,showstringspaces=false,aboveskip=2pt,belowskip=4pt,
+literate={ó}{{\'{o}}}1 {ú}{{\'{u}}}1 {ñ}{{\~{n}}}1}
+\begin{document}
+\pagestyle{plain}
+\raggedbottom
+\twocolumn[{\maketitle
+\begin{center}\begin{minipage}{.92\textwidth}
+\textbf{Resumen.}
+Cuando el tiempo de entrenamiento es limitado, cada minuto dedicado a imitar
+soluciones resueltas deja un minuto menos para aprender de los intentos del propio
+modelo. Estudiamos cómo influye esa decisión en Qwen3-1.7B al resolver problemas
+de física en español. Comparamos cinco estrategias en 120 problemas de prueba,
+cada uno con tres variantes, y asignamos a cada estrategia entrenada veinte
+minutos en una GPU H100. Dedicar los primeros cinco minutos al ajuste supervisado
+(SFT) y el tiempo restante al aprendizaje por refuerzo con GRPO elevó el
+acierto en un intento del 69,51 al 76,70\,\% frente a GRPO directo, una
+diferencia de 7,19 puntos porcentuales (IC del 95\,\% de 4,48 a 9,90).
+La mayor parte de la ganancia se concentró en los problemas que exigían dos
+o tres conversiones de unidades. Al permitir tres intentos, la ventaja del
+híbrido sobre GRPO directo fue de 2,95 puntos (IC de 0,45 a 5,44). Frente
+al ajuste exclusivamente supervisado, el híbrido también resolvió más problemas en tres intentos,
+mientras que en uno la diferencia fue incierta. En la optimización directa de preferencias (DPO), la mejora del
+margen entre las respuestas de cada par coexistió con un acierto de apenas
+el 2,01\,\% al generar soluciones para los problemas de prueba.
+\end{minipage}\end{center}\medskip}]
+
+\section{Introducción}
+Para expresar 79,2 km/h en m/s hay que reconocer qué factores de conversión
+usar y cómo se cancelan las unidades. Aunque un modelo puede explicar ese
+procedimiento de muchas maneras, el resultado esperado, 22 m/s, es fácil de
+comprobar. Esta propiedad permite entrenarlo de dos maneras distintas. Con
+ajuste supervisado (SFT), el modelo aprende a reproducir soluciones que
+muestran los pasos del cálculo. Con aprendizaje por refuerzo, ensaya sus
+propias soluciones y recibe una recompensa por el resultado. El método
+GRPO (\textit{Group Relative Policy Optimization}) aprovecha las diferencias
+de recompensa entre varios intentos de resolver el mismo enunciado~\cite{grpo}.
+
+Una demostración puede orientar al modelo cuando sus primeros intentos fallan
+por igual y la recompensa apenas le permite distinguir entre ellos. Sin
+embargo, si el tiempo de GPU es fijo, aprender de esa demostración también
+reduce las oportunidades de practicar por cuenta propia. ¿Compensa dedicar
+una parte de ese tiempo a SFT antes de iniciar GRPO? Para responder,
+comparamos dos estrategias que parten de Qwen3-1.7B y disponen del mismo
+tiempo de ajuste. Una lo dedica íntegramente a GRPO y la otra, que llamamos
+\emph{híbrida}, lo reparte entre SFT y GRPO. El modelo inicial, el ajuste
+exclusivamente supervisado y la optimización directa de preferencias (DPO)
+completan la comparación y permiten situar la ganancia del híbrido frente
+a otras formas de aprovechar las mismas tareas.
+
+\section{Trabajos relacionados}
+DeepSeek-R1-Zero mostró que el refuerzo desde el modelo inicial podía
+producir conductas de razonamiento. Al desarrollar DeepSeek-R1, sus autores
+introdujeron un arranque supervisado con demostraciones antes del primer
+ciclo de refuerzo y añadieron etapas de ajuste posteriores~\cite{r1}.
+Chu et al.~\cite{chu} ayudan a entender por qué combinar las dos señales.
+En juegos aritméticos y tareas de navegación visual, observaron que SFT
+facilitaba aprender el formato de respuesta, mientras que el refuerzo
+favorecía la generalización al cambiar las condiciones de la tarea. En
+nuestro caso, los problemas de prueba son nuevos, pero pertenecen a las
+mismas familias que los de entrenamiento. Lo que medimos es cuánto rinde
+el arranque supervisado cuando su costo reduce el tiempo disponible para GRPO.
+
+El número de oportunidades que se da al modelo también condiciona la
+comparación. Yue et al.~\cite{yue} observaron que la ventaja del refuerzo
+en un intento podía cambiar al generar muchas respuestas por problema.
+Por eso distinguimos dos preguntas prácticas. ¿Con qué frecuencia acierta
+un modelo al primer intento y qué proporción de problemas cabe esperar
+que resuelva si se le permiten tres? Medir ambas permite reconocer una
+mejora en la regularidad de las respuestas aun cuando el conjunto de
+problemas que el modelo logra resolver cambie poco.
+
+\section{Diseño experimental}
+\subsection{Problemas y demostraciones}
+Construimos un generador de problemas de velocidad, energía cinética,
+luminosidad, densidad, presión y voltaje para estudiar cómo cambia el
+desempeño al exigir más conversiones de unidades. En las seis familias,
+el enunciado proporciona las magnitudes, la fórmula y las equivalencias
+necesarias para obtener el resultado en la unidad solicitada. Según la
+estructura del problema, basta con aplicar la fórmula o es preciso sumar
+primero dos cantidades. A partir de esa misma situación física, cambiamos
+las unidades de los datos o del resultado para obtener tres niveles de
+dificultad. El fácil permite operar con los datos tal como se presentan,
+el medio requiere una conversión y el difícil, dos o tres.
+
+Un problema de densidad ilustra qué comparten esas variantes. En la versión
+fácil se pide la densidad de 39,6 kg que ocupan 0,55 m$^3$. En la
+intermedia se expresa la masa en gramos y, en la difícil, se da además el
+volumen en litros y se solicita el resultado en g/cm$^3$. Como las tres
+describen la misma masa y el mismo volumen, mostrar una de ellas durante el
+entrenamiento revelaría parte de la solución de las otras. Para evitarlo,
+dividimos los datos por problema físico y mantuvimos juntas sus tres
+variantes. Así, los 600 problemas reservados para entrenamiento dieron lugar
+a 1.800 enunciados y los 120 que asignamos a cada uno de los conjuntos de
+validación y prueba produjeron 360 enunciados por conjunto
+(figura~\ref{fig:flujo}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=2.5mm,>=Latex,
+block/.style={draw=ucblue,rounded corners=2pt,font=\small,
+text width=.88\columnwidth,align=center,inner sep=3pt}]
+\node[block] (data) {Generación y partición por problema físico\\
+600 de entrenamiento, 120 de validación y 120 de prueba};
+\node[block,below=of data] (train) {Datos de entrenamiento\\
+Demostraciones SFT, pares DPO y respuestas generadas para GRPO};
+\node[block,below=of train] (models) {Modelo base, SFT, GRPO, SFT$\to$GRPO y DPO\\
+Validación de los repartos de tiempo del híbrido};
+\node[block,below=of models] (test) {Prueba común con ocho respuestas por tarea\\
+Verificación de la magnitud y la unidad};
+\node[block,below=of test] (score) {Pass@1 y pass@3 sobre todas las tareas\\
+Selección de aciertos para auditoría humana};
+\foreach \a/\b in {data/train,train/models,models/test,test/score}
+\draw[->,ucblue] (\a)--(\b);
+\end{tikzpicture}
+\caption{Diseño experimental en la GPU H100 del clúster de cómputo Peteroa. Solo los problemas de
+entrenamiento intervienen en el ajuste. Tras la validación, las cinco
+estrategias, incluido el modelo base, resuelven la misma prueba con
+el mismo verificador.}\label{fig:flujo}
+\end{figure}
+
+Para obtener ejemplos resueltos partimos exclusivamente de los enunciados
+de entrenamiento. La primera versión del entorno reunía 90 tareas de tres
+familias y había aportado 121 demostraciones y 35 pares de preferencias.
+Al ampliar el entorno a seis familias, usamos Qwen3-8B como \emph{modelo
+generador de las demostraciones} y le pedimos cuatro soluciones candidatas
+por enunciado. Tras verificar los resultados, eliminar duplicados y filtrar
+las candidatas, conservamos 3.362 soluciones de 1.123 tareas para SFT.
+La figura~\ref{fig:ejemplo} reproduce la demostración que se usó para la
+variante fácil del problema de densidad. Para DPO emparejamos una solución
+aceptada de Qwen3-8B con una respuesta al mismo enunciado que contenía un
+error numérico. Obtuvimos así 769 pares de 526 tareas. De las respuestas
+rechazadas, 330 procedían de Qwen3-8B y 439 del propio Qwen3-1.7B.
+
+\begin{figure}[htbp]
+\small
+\textbf{Instrucción}\par
+\lstinputlisting[firstline=1,lastline=5]{sft-example.txt}
+\textbf{Respuesta de Qwen3-8B}\par
+\lstinputlisting[firstline=7]{sft-example.txt}
+\caption{Ejemplo íntegro de entrenamiento. La revisión humana de desarrollo
+aceptó esta demostración tras comprobar que la división de la masa por
+el volumen da $39{,}6/0{,}55=72$ kg/m$^3$.}\label{fig:ejemplo}
+\end{figure}
+
+\subsection{Estrategias y tiempo de ajuste}
+Para que la capacidad de ajuste fuera comparable, partimos en todos los
+casos de la misma versión de Qwen3-1.7B, cuyos pesos mantuvimos fijos y
+almacenados en un formato de cuatro bits (NF4) para reducir el uso de memoria. Los cálculos se realizaron en un formato de 16 bits (BF16). Entrenamos únicamente un adaptador
+LoRA, que incorpora matrices de rango 8 a las proyecciones de consultas y
+valores del mecanismo de atención. Usamos la biblioteca de entrenamiento TRL de Hugging Face (versión 0.24.0) y
+la semilla de entrenamiento 7303 en todas las estrategias. Lo que cambia
+entre ellas es la información que guía cada actualización.
+
+SFT aprende a reproducir las demostraciones con una tasa de
+$2\times10^{-4}$, mientras que GRPO genera cuatro respuestas por enunciado
+y ajusta el adaptador según sus recompensas relativas, con una tasa de
+$10^{-5}$. El híbrido utiliza ese mismo GRPO a partir del adaptador que
+guardamos en el paso 220 de SFT en la H100. DPO aprende de los pares de
+preferencias~\cite{dpo}. Tanto su punto de partida como su referencia fija
+son el Qwen3-1.7B original, cuya puntuación obtenemos al desactivar el
+adaptador. Para este ajuste usamos la pérdida sigmoide con $\beta=0{,}1$ y
+el optimizador AdamW con tasa constante de $5\times10^{-5}$.
+
+Elegimos el tiempo de ajuste en una misma GPU como presupuesto común porque
+los pasos de los métodos tienen costos muy distintos. En la RTX 3050 del
+desarrollo, un paso de SFT tomó 4,2 s y uno de GRPO, 39,5 s. Fijamos allí
+un límite de 1.200 s que permitía prever unas treinta actualizaciones de
+GRPO directo y guardar al menos tres estados intermedios. Al disponer de
+una H100 en Peteroa, mantuvimos los veinte minutos y establecimos, antes
+de evaluar la prueba, que el experimento completo en esa GPU sería la
+comparación principal si terminaba a tiempo.
+
+Llevamos a Peteroa las mismas particiones de datos, las demostraciones, los
+pares de preferencias y el verificador preparados durante el desarrollo.
+En la H100 entrenamos SFT, GRPO directo y DPO desde el modelo inicial.
+Los dos repartos del híbrido partieron de estados del SFT entrenado en esa
+misma GPU, donde también generamos las respuestas de validación y prueba
+de la comparación principal. El modelo base se evaluó sin ajuste. El
+tiempo contabilizado para las demás estrategias incluye ambas fases en el
+caso del híbrido y excluye la preparación previa de los datos, la
+calibración y la evaluación.
+
+En la H100, GRPO directo dedicó 1.215,3 s a 84 actualizaciones y generó
+336 respuestas para 84 enunciados. El híbrido empleó 295,4 s en SFT y
+917,7 s en 59 actualizaciones de GRPO. Sus 1.213,1 s de ajuste quedaron así
+a solo 2,2 s del tiempo de GRPO directo, pese a que ambos modelos tuvieron
+distinta exposición a demostraciones e intentos propios. Con el mismo
+criterio de detener el reloj al terminar un paso, SFT completó 961
+actualizaciones y DPO, 709. La comparación mide, por tanto, el rendimiento
+de cada estrategia en el tiempo disponible.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{training-reward.pdf}
+\caption{Recompensa media de los cuatro intentos por enunciado durante
+GRPO en Peteroa. Los valores entre 0 y 1 identifican grupos con aciertos
+y errores, de los que se obtiene una señal relativa. Las curvas de los
+híbridos comienzan más tarde porque el tiempo acumulado incluye SFT.}
+\label{fig:reward}
+\end{figure*}
+
+\subsection{Criterio de acierto e incertidumbre}
+El verificador extrae el valor y la unidad de la respuesta, y calcula el
+resultado de referencia a partir de los datos del problema. Para que una
+respuesta cuente como acierto, la unidad debe coincidir con la solicitada
+y el error relativo debe quedar dentro de una tolerancia del 1\,\%. Cuando se cumplen estas
+condiciones asigna una recompensa de 1 y en los demás casos asigna 0.
+El mismo criterio sirve para puntuar las respuestas durante GRPO y
+evaluar las cinco estrategias al final.
+
+Expresamos el desempeño como la probabilidad de obtener al menos un acierto
+en $k$ intentos por tarea, o pass@$k$. Si el modelo acierta $c$ de $n$
+veces, estimamos esa probabilidad mediante
+$\widehat p_k=1-\binom{n-c}{k}/\binom nk$ y promediamos por tarea.
+Este estimador insesgado aprovecha todas las muestras disponibles bajo
+muestreo independiente~\cite{chen}.
+Para estimar tanto pass@1 como pass@3 en la prueba de Peteroa, generamos
+ocho respuestas por enunciado y estrategia, con semillas de generación
+del 42 al 49, lo que dio 14.400 respuestas. Fijamos la temperatura en 0,7,
+top-$p$ en 0,9 y top-$k$ en 40, con un máximo de 512 tokens nuevos y el
+modo de razonamiento explícito de Qwen desactivado.
+
+Dado que dos estrategias responden a los mismos problemas y que cada
+problema aparece en tres variantes, calculamos los intervalos de confianza
+(IC) del 95\,\% mediante 2.000 remuestreos pareados de los 120 problemas
+físicos, estratificados por familia y estructura. En cada remuestreo
+conservamos juntas las tres variantes con todas sus respuestas. Así, el
+intervalo de una diferencia refleja la variación entre problemas bajo la
+semilla de entrenamiento utilizada.
+
+\section{Calibración de la recompensa}
+La conversión de 79,2 km/h a 22 m/s ilustra una dificultad que detectamos en
+el desarrollo. El primer verificador aceptaba cualquiera de las dos
+expresiones como físicamente equivalente, de modo que se podía obtener la
+recompensa devolviendo el dato inicial. Para cerrar esa vía exigimos la unidad solicitada. Al revisar las respuestas
+observamos además que, en ocasiones, el modelo copiaba literalmente el
+marcador de unidad del ejemplo incluido en la instrucción. Lo sustituimos por la
+unidad concreta y especificamos el uso del punto decimal. Con los mismos
+pesos y las mismas 36 tareas, el cambio de instrucción elevó de 25 a 36 el
+número de respuestas interpretables y de 14 a 26 el de aciertos.
+
+Comprobamos también dónde quedaban los límites de aceptación. Para una
+referencia de 22 m/s, el verificador aceptó 22,21 m/s y rechazó 22,23 m/s,
+como corresponde a una tolerancia del 1\,\%. Rechazó asimismo la unidad
+alternativa, la escritura ambigua \verb|1,000 m/s|, dos resultados finales
+contradictorios y las respuestas de más de 4.000 caracteres. Reconoció
+\verb|\boxed{22}| acompañado de m/s, aunque una fracción en LaTeX que
+dejaba la división sin evaluar siguió siendo ininterpretable.\footnote{El
+cálculo de la recompensa requiere cargar previamente las tareas, y la
+gestión del acceso simultáneo a archivos depende de funciones de Unix.}
+
+Además de comprobar qué premiaba el verificador, examinamos si GRPO recibía
+una señal que permitiera aprender. En un piloto, los cuatro intentos de
+tres grupos consecutivos obtuvieron cero, por lo que las recompensas no
+distinguieron unas respuestas de otras y el gradiente observado fue nulo.
+En la H100, ya con el protocolo revisado, 36 de los 84 grupos de GRPO
+directo y 17 de los 59 del híbrido combinaron aciertos con errores
+(figura~\ref{fig:reward}). En ambos entrenamientos cambiaron los 112
+tensores del adaptador. Entre el piloto y esas ejecuciones también variaron
+los enunciados y la duración, lo que impide atribuir el cambio de señal
+únicamente a la revisión del verificador.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{test-cells.pdf}
+\caption{Pass@1 por familia y dificultad en la prueba de Peteroa.
+En cada familia se leen de izquierda a derecha los niveles fácil, medio
+y difícil. Las cifras son porcentajes redondeados a enteros y cada celda
+reúne ocho intentos en cada una de 20 tareas.}\label{fig:familias}
+\end{figure*}
+
+\section{Resultados}
+\subsection{El efecto del arranque supervisado}
+Dedicar los primeros cinco minutos a demostraciones elevó el pass@1 del
+69,51\,\% con GRPO directo al 76,70\,\% con el híbrido en Peteroa
+(tabla~\ref{tab:principal}). La diferencia de 7,19 puntos porcentuales
+(IC del 95\,\% de 4,48 a 9,90) indica que, en este conjunto de problemas,
+la mayor frecuencia de aciertos compensó el menor tiempo de práctica con
+GRPO. Al permitir tres intentos, ambos modelos resolvieron una mayor
+proporción de las tareas y la distancia se redujo, aunque siguió
+favoreciendo al híbrido por 2,95 puntos (IC de 0,45 a 5,44).
+
+\begin{table}[htbp]
+\caption{Resultados de prueba en la H100 de Peteroa. Pass@1 y pass@3
+se expresan en porcentaje y el tiempo de ajuste incluye ambas fases del
+híbrido.}\label{tab:principal}
+\centering\smallskip
+\testtable
+\end{table}
+
+También cabe preguntar si habría sido preferible seguir aprendiendo de
+las demostraciones durante los veinte minutos. En un
+intento, la diferencia a favor del híbrido fue de 1,74 puntos, con un IC
+que abarca desde $-0{,}21$ hasta 3,54. El intervalo admite incluso una pequeña ventaja de SFT.
+Al permitir tres intentos se aprecia una diferencia más clara. El híbrido
+alcanzó un pass@3 de 87,19\,\% frente al 82,96\,\% de SFT, una ventaja de
+4,23 puntos (IC de 2,51 a 5,90). La prueba complementaria en la RTX
+también favoreció al híbrido frente a GRPO directo, aunque el mayor pass@1 en esa GPU
+correspondió a SFT (anexo~\ref{sec:rtx}).
+
+\subsection{Dónde se concentran los aciertos adicionales}
+El híbrido obtuvo 207 aciertos más que GRPO directo sobre 2.880 respuestas
+por estrategia. Esa diferencia se explica en parte por la mayor precisión
+de los valores generados, pues los errores numéricos bajaron de 824 a 652,
+y en parte por la reducción de las respuestas que el verificador no pudo
+interpretar, que pasaron de 54 a 19. El desglose por nivel muestra dónde
+se produjo la mejora. En los problemas difíciles, que requieren dos o tres
+conversiones, el híbrido sumó 201 aciertos adicionales. Los 24 que ganó en el nivel fácil y los 18 que perdió en el intermedio
+dejan un saldo de apenas seis aciertos entre ambos niveles
+(tabla~\ref{tab:niveles}).
+
+\begin{table}[htbp]
+\caption{Pass@1/pass@3 por dificultad en la prueba de Peteroa. Los
+porcentajes de cada nivel se estiman con ocho respuestas por tarea en 120
+tareas por estrategia.}
+\label{tab:niveles}
+\centering\smallskip
+\leveltable
+\end{table}
+
+Contar conversiones permite describir lo que exige cada enunciado, pero
+no basta para anticipar el desempeño en una familia concreta. Con el
+mismo nivel difícil, el híbrido acertó 145 de 160 respuestas en velocidad
+(90,6\,\%) y ninguna de las 160 en luminosidad
+(figura~\ref{fig:familias}). En esta última familia hubo 151 errores
+numéricos y nueve respuestas sin interpretar. Además, solo dos tareas
+difíciles de luminosidad estuvieron representadas en cada uno de los
+corpus de SFT y DPO. A partir de estos datos resulta difícil distinguir
+el efecto de las conversiones del que podría tener la escasa cobertura
+de ciertos problemas durante el ajuste.
+
+\subsection{Sensibilidad al tiempo dedicado a SFT}
+El resultado de prueba corresponde al reparto fijado de antemano, que
+reservaba aproximadamente un cuarto del tiempo para SFT. Para examinar
+cuánto dependía el resultado de esa decisión, evaluamos en validación un
+segundo reparto que dedicaba la mitad del tiempo a las demostraciones.
+En ambos casos medimos el modelo justo antes de iniciar GRPO y al
+completarlo. Esta doble medición permite distinguir el desempeño que ya
+aportaba el ajuste supervisado del cambio observado tras la práctica
+con refuerzo (tabla~\ref{tab:reparto}).
+
+\begin{table}[htbp]
+\caption{Pass@1 y pass@3 en validación (\%), con tres intentos por cada
+una de las 360 tareas de Peteroa. Las filas «SFT inicial» corresponden al
+momento en que comienza GRPO en cada reparto.}
+\label{tab:reparto}
+\centering\smallskip
+\validationtable
+\end{table}
+
+Con 295,4 s dedicados a SFT, el modelo ya alcanzaba un pass@1 de
+77,50\,\% antes de comenzar GRPO y terminó en 76,94\,\%, un cambio de
+$-0{,}56$ puntos (IC de $-2{,}50$ a 1,30). Al dedicar 596,2 s a SFT,
+partió de un 74,81\,\% y terminó en 77,04\,\%, lo que supuso una ganancia
+de 2,22 puntos (IC de 0,46 a 3,98). Aunque las dos trayectorias fueron
+distintas, los modelos llegaron a valores finales muy próximos. La
+diferencia del reparto del 50\,\% respecto del 25\,\% fue de 0,09 puntos
+(IC de $-2{,}50$ a 2,59), de modo que el experimento deja abierta la
+elección entre ambos repartos.
+
+\subsection{Preferencias aprendidas y acierto en DPO}
+El resultado más bajo correspondió a DPO, con 58 aciertos en 2.880
+respuestas y 351 tareas de 360 en las que fallaron los ocho intentos. El
+desglose permite descartar que el formato explique la mayor parte de la
+caída. Solo 17 respuestas quedaron sin interpretar y 2.805 contenían un
+error numérico. Por ejemplo, al pedir la velocidad media de un recorrido de
+$7\,477$ m en 99 s, el modelo respondió 747,7 m/s en los ocho intentos,
+aunque el cociente es aproximadamente 75,525 m/s. La unidad era la
+solicitada y el verificador pudo leer el valor en todos los casos. De
+hecho, 2.865 de las 2.880 respuestas consistieron únicamente en un objeto
+JSON con el valor y la unidad, y la longitud mediana fue de 20 tokens.
+
+Para entender cómo pudo ocurrir esto, examinamos qué premia la pérdida de
+DPO. A cada respuesta de un par le corresponde una recompensa implícita
+igual a $\beta$ veces el cambio en el logaritmo de su probabilidad respecto
+del modelo de referencia~\cite{dpo}. El margen entre las dos recompensas
+puede crecer incluso cuando la solución correcta pierde probabilidad, si
+la incorrecta pierde todavía más. Eso es lo que observamos en los últimos
+50 pasos del entrenamiento. La recompensa media fue de $-5{,}10$ para las
+respuestas elegidas y de $-18{,}77$ para las rechazadas, de modo que el
+margen medio alcanzó $+13{,}67$ y el modelo ordenó correctamente todos los
+pares de esos lotes.
+
+Si el mismo patrón se daba fuera del entrenamiento, también debía ser
+visible al seguir la probabilidad de soluciones concretas en validación.
+Elegimos 12 pares, dos por familia, en los que el propio Qwen3-1.7B
+inicial había generado tanto la respuesta correcta como el error numérico.
+Al puntuar esas mismas 24 respuestas en sucesivos estados de DPO con BF16
+sin cuantización, encontramos que, al paso 709, las 12 soluciones correctas
+eran menos probables que al inicio. El cambio medio en el logaritmo de su
+probabilidad fue de $-89{,}26$ nats, pese a que el margen había mejorado en
+10 pares. Este resultado documenta en nuestra ejecución el mecanismo
+descrito por Pal et al.~\cite{pal}. Para determinar qué papel tuvieron la
+tasa de aprendizaje, el número de pasos, la composición de los pares o
+el inicio desde el modelo base, sería necesario variar esas condiciones
+por separado.
+
+\section{Validez de los aciertos}
+El verificador comprueba el resultado final de un cálculo, pero un valor
+correcto también puede obtenerse con pasos inválidos. Durante el desarrollo, la revisión humana del corpus SFT identificó
+problemas en el cálculo, las conversiones o la explicación que llevaron
+a rechazar cinco de las 53 demostraciones examinadas. Una solución de
+densidad, por ejemplo, llegó al valor correcto de $0{,}0772$ g/cm$^3$
+aunque al convertir 180 L multiplicó por $1000$ L/m$^3$ y luego por
+$1000$ cm$^3$/m$^3$. Esos factores dejan unidades sin cancelar. Un solo
+factor de $1000$ cm$^3$/L da el volumen correcto de $180\,000$ cm$^3$.
+Un error como este pasa inadvertido si se observa únicamente la última
+línea de la solución.
+
+Para averiguar con qué frecuencia ocurre algo similar en la prueba,
+seguimos el criterio de inspección de aciertos de
+SWE-Bench+~\cite{swe}. Seleccionamos al azar hasta dos respuestas aceptadas
+por combinación de estrategia, familia y dificultad, con un total de
+\auditsampled{} respuestas de Peteroa. La rúbrica de revisión examina los
+datos usados, la fórmula, las conversiones, las operaciones y la
+conclusión de cada respuesta.
+\ifnum\auditreviewed=0
+La muestra cuenta por ahora con \auditreviewed{} dictámenes humanos de
+\auditsampled{}. Por consiguiente, los porcentajes de prueba cuantifican el
+acierto en el resultado y la unidad. La proporción de esos aciertos que
+además presenta un razonamiento válido queda por determinar.
+\else
+La revisión humana abarca \auditreviewed{} de las \auditsampled{} respuestas.
+En las estrategias con revisión completa, estimamos la proporción de aciertos
+con pasos válidos ponderando cada estrato por su número de éxitos automáticos.
+\auditresults
+\fi
+
+\section{Conclusiones}
+Con veinte minutos de ajuste en una H100, Qwen3-1.7B resolvió más problemas
+nuevos de física al dedicar los primeros cinco minutos a demostraciones y
+continuar con GRPO que al emplear todo el tiempo en GRPO directo. Casi toda
+la ganancia en un intento provino de los enunciados con dos o tres
+conversiones, aunque su magnitud varió considerablemente entre familias.
+El contraste con SFT durante los veinte minutos precisa el alcance del
+hallazgo. Con un solo intento, la diferencia entre ambos modelos fue lo bastante
+pequeña como para que el intervalo incluyera cero. Si se permiten tres, el
+híbrido logra resolver una proporción mayor de las tareas.
+
+La validación ayuda a interpretar esa ventaja. Al comenzar GRPO, el
+híbrido del 25\,\% ya alcanzaba un pass@1 cercano al de su estado final,
+y duplicar el tiempo inicial de SFT condujo a un resultado similar. La
+evidencia favorece, por tanto, el arranque supervisado frente al refuerzo
+directo bajo las condiciones evaluadas, sin identificar un reparto óptimo.
+Saber si la ventaja persiste con un entrenamiento más largo, con otras
+semillas o al contabilizar el costo de generar las demostraciones requiere
+comparaciones adicionales. El resultado de DPO deja además una implicación
+para la evaluación de estas estrategias. Una mejora en la preferencia entre
+respuestas fijas puede coexistir con un deterioro marcado al generar
+soluciones para problemas nuevos.
+
+\begin{thebibliography}{9}
+\bibitem{grpo} Z. Shao et al. \href{https://arxiv.org/abs/2402.03300}{DeepSeekMath:
+Pushing the Limits of Mathematical Reasoning in Open Language Models}.
+arXiv:2402.03300, 2024.
+\bibitem{r1} DeepSeek-AI. \href{https://arxiv.org/abs/2501.12948}{DeepSeek-R1:
+Incentivizing Reasoning Capability in LLMs via Reinforcement Learning}.
+arXiv:2501.12948, 2025.
+\bibitem{chu} T. Chu et al. \href{https://proceedings.mlr.press/v267/chu25c.html}{SFT
+Memorizes, RL Generalizes: A Comparative Study of Foundation Model
+Post-training}. \emph{ICML}, PMLR 267, pp. 10818--10838, 2025.
+\bibitem{yue} Y. Yue et al. \href{https://arxiv.org/abs/2504.13837v5}{Does
+Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs
+Beyond the Base Model?} arXiv:2504.13837, 2025.
+\bibitem{dpo} R. Rafailov et al. \href{https://arxiv.org/abs/2305.18290}{Direct
+Preference Optimization: Your Language Model is Secretly a Reward Model}.
+\emph{NeurIPS}, 2023.
+\bibitem{chen} M. Chen et al. \href{https://arxiv.org/abs/2107.03374}{Evaluating
+Large Language Models Trained on Code}. arXiv:2107.03374, 2021.
+\bibitem{pal} A. Pal et al. \href{https://arxiv.org/abs/2402.13228}{Smaug:
+Fixing Failure Modes of Preference Optimisation with DPO-Positive}.
+arXiv:2402.13228, 2024.
+\bibitem{swe} R. Aleithan et al. \href{https://arxiv.org/abs/2410.06992}{SWE-Bench+:
+Enhanced Coding Benchmark for LLMs}. arXiv:2410.06992, 2024.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Comprobación en la RTX~3050}\label{sec:rtx}
+En la GPU de desarrollo evaluamos por separado las cinco estrategias
+sobre los mismos 360 enunciados. Recuperamos los adaptadores de SFT,
+GRPO e híbrido al 25\,\% entrenados previamente en esa RTX y completamos
+allí el ajuste de DPO. Tras agotar la memoria de la GPU, DPO se reanudó
+desde un estado guardado y alcanzó 147 pasos en 1.204,34 s. Para la
+prueba generamos cuatro respuestas nuevas por enunciado y estrategia,
+un total de 7.200 (tabla~\ref{tab:rtx}).
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de la prueba en la RTX 3050, con cuatro intentos por tarea. Los pasos del híbrido incluyen sus dos fases.}\label{tab:rtx}
+\smallskip
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule Estrategia & Pasos & pass@1 (\%) & pass@3 (\%)\\\midrule
+Base & 0 & 69,51 & 84,10\\
+SFT & 377 & 76,39 & 87,29\\
+GRPO & 40 & 69,65 & 84,65\\
+SFT$\to$GRPO & $90+31$ & 74,03 & 87,92\\
+DPO & 147 & 2,78 & 3,19\\\bottomrule
+\end{tabular}
+\end{table}
+
+El híbrido superó a GRPO directo por 4,38 puntos de pass@1 (IC del
+95\,\% de 1,60 a 7,22) y por 3,26 de pass@3 (IC de 0,28 a 6,25).
+Aunque el sentido de ambas diferencias coincide con lo observado en
+Peteroa, la comparación con SFT depende del número de intentos. En la
+RTX, SFT logró el mayor pass@1 (76,39\,\%) y el híbrido, el mayor
+pass@3 (87,92\,\%).
+
+El límite de veinte minutos igualó el tiempo de ajuste dentro de cada
+equipo, pero dio cabida a un número distinto de actualizaciones. GRPO
+directo, por ejemplo, completó 40 pasos en la RTX y 84 en la H100. Como
+ambas ejecuciones comparten los datos y la semilla de ajuste, este
+contraste describe la repetición en otro equipo y queda abierta la
+variación entre semillas.
+
+\newpage
+\subsection*{Respuestas a un mismo problema}
+En la prueba se pidió calcular en m/s la velocidad media de un recorrido
+de $7\,477$ m en 99 s. Dividir la distancia por el tiempo da
+aproximadamente $75{,}525$ m/s. Cada equipo produjo un valor distinto, pero dentro de cada
+uno DPO repitió exactamente la misma respuesta en todos sus intentos.
+
+\smallskip
+\noindent\textbf{Peteroa, ocho de ocho intentos}\par
+\noindent\verb|{"value": 747.7, "unit": "m/s"}|
+\smallskip
+
+\noindent\textbf{RTX, cuatro de cuatro intentos}\par
+\noindent\verb|{"value": 74.77, "unit": "m/s"}|
+\smallskip
+
+En Peteroa, el número generado multiplica casi por diez la velocidad
+esperada. En la RTX, en cambio, 74,77 m/s queda exactamente un 1\,\%
+por debajo del cociente. El redondeo en aritmética de punto flotante
+dejó ese valor apenas fuera de la tolerancia y el verificador lo registró
+como error numérico. Para medir el alcance de este efecto, buscamos en
+ambas pruebas las respuestas con la unidad correcta cuyo error relativo
+distara menos de $10^{-12}$ de $0{,}01$. Encontramos las cuatro de DPO
+en la RTX y una de GRPO directo en la H100. Contar también esa última
+respuesta como acierto reduciría de 7,19 a 7,15 puntos la diferencia
+de pass@1 entre el híbrido y GRPO directo en Peteroa. Las tablas
+conservan la puntuación original del mismo verificador para todas las
+estrategias.
+
+El material complementario reúne los enunciados y las respuestas
+completas de las dos ejecuciones, con la decisión del verificador en
+cada intento y las métricas agregadas por familia y dificultad. Las
+14.400 respuestas de Peteroa y las 7.200 de la RTX se presentan en
+archivos separados.
+
+\end{document}
