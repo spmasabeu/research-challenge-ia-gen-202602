@@ -40,7 +40,7 @@ híbrido sobre GRPO directo fue de 2,95 puntos (IC de 0,45 a 5,44). Frente
 al ajuste exclusivamente supervisado, el híbrido también resolvió más problemas en tres intentos,
 mientras que en uno la diferencia fue incierta. En la optimización directa de preferencias (DPO), la mejora del
 margen entre las respuestas de cada par coexistió con un acierto de apenas
-el 2,01\,\% al generar soluciones para los problemas de prueba.
+el 2,01\,\% al generar soluciones para los problemas de prueba. La revisión humana validó el procedimiento en 42 de 148 respuestas aceptadas por el verificador, por lo que la ventaja observada en el resultado final deja abierta la comparación sobre la calidad del razonamiento.
 \end{minipage}\end{center}\medskip}]
 
 \section{Introducción}
@@ -170,7 +170,7 @@ entre ellas es la información que guía cada actualización.
 SFT aprende a reproducir las demostraciones con una tasa de
 $2\times10^{-4}$, mientras que GRPO genera cuatro respuestas por enunciado
 y ajusta el adaptador según sus recompensas relativas, con una tasa de
-$10^{-5}$. El híbrido utiliza ese mismo GRPO a partir del adaptador que
+$10^{-5}$. En GRPO fijamos en cero el coeficiente de penalización por divergencia KL y limitamos cada respuesta a 512 tokens. El híbrido utiliza ese mismo GRPO a partir del adaptador que
 guardamos en el paso 220 de SFT en la H100. DPO aprende de los pares de
 preferencias~\cite{dpo}. Tanto su punto de partida como su referencia fija
 son el Qwen3-1.7B original, cuya puntuación obtenemos al desactivar el
@@ -203,12 +203,12 @@ a solo 2,2 s del tiempo de GRPO directo, pese a que ambos modelos tuvieron
 distinta exposición a demostraciones e intentos propios. Con el mismo
 criterio de detener el reloj al terminar un paso, SFT completó 961
 actualizaciones y DPO, 709. La comparación mide, por tanto, el rendimiento
-de cada estrategia en el tiempo disponible.
+de cada estrategia en el tiempo disponible. Por actualización, el tiempo medio fue de 1,25 s en SFT, 14,47 s en GRPO directo, 15,55 s en la fase GRPO del híbrido y 1,69 s en DPO.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{training-reward.pdf}
 \caption{Recompensa media de los cuatro intentos por enunciado durante
-GRPO en Peteroa. Los valores entre 0 y 1 identifican grupos con aciertos
+GRPO en Peteroa, sin suavizado entre pasos. Los valores entre 0 y 1 identifican grupos con aciertos
 y errores, de los que se obtiene una señal relativa. Las curvas de los
 híbridos comienzan más tarde porque el tiempo acumulado incluye SFT.}
 \label{fig:reward}
@@ -275,6 +275,8 @@ tensores del adaptador. Entre el piloto y esas ejecuciones también variaron
 los enunciados y la duración, lo que impide atribuir el cambio de señal
 únicamente a la revisión del verificador.
 
+En GRPO directo hubo grupos mixtos en todos los niveles, aunque el origen de la falta de señal varió con la dificultad. En el nivel medio, 13 de 25 grupos acertaron los cuatro intentos y ninguno falló los cuatro, mientras que en el difícil 11 de 31 fallaron todos. Una siguiente iteración podría introducir problemas intermedios en las familias con fallos uniformes y aumentar las conversiones donde predominan aciertos uniformes. Ambas intervenciones se podrían contrastar en validación midiendo la frecuencia de grupos mixtos y el acierto bajo el mismo tiempo de ajuste.
+
 \begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{test-cells.pdf}
 \caption{Pass@1 por familia y dificultad en la prueba de Peteroa.
@@ -285,6 +287,8 @@ reúne ocho intentos en cada una de 20 tareas.}\label{fig:familias}
 
 \section{Resultados}
 \subsection{El efecto del arranque supervisado}
+Como antecedente, Qwen3-1.7B sin ajuste alcanzó en el Desafío un 51,85\,\% de pass@1 y un 68,52\,\% de pass@3 con Ollama y pesos GGUF. Al evaluarlo en Peteroa con NF4 obtuvimos 68,37\,\% y 83,59\,\%, respectivamente. Como cambiaron también las familias de problemas, la instrucción y el criterio de aceptación de unidades, la diferencia histórica no permite aislar el efecto de un cambio individual. El control contemporáneo muestra dónde había margen de aprendizaje: en tareas difíciles acertaba el 45,5\,\% en un intento y alcanzaba el 66,1\,\% en tres (tabla~\ref{tab:niveles}).
+
 Dedicar los primeros cinco minutos a demostraciones elevó el pass@1 del
 69,51\,\% con GRPO directo al 76,70\,\% con el híbrido en Peteroa
 (tabla~\ref{tab:principal}). La diferencia de 7,19 puntos porcentuales
@@ -407,35 +411,11 @@ el inicio desde el modelo base, sería necesario variar esas condiciones
 por separado.
 
 \section{Validez de los aciertos}
-El verificador comprueba el resultado final de un cálculo, pero un valor
-correcto también puede obtenerse con pasos inválidos. Durante el desarrollo, la revisión humana del corpus SFT identificó
-problemas en el cálculo, las conversiones o la explicación que llevaron
-a rechazar cinco de las 53 demostraciones examinadas. Una solución de
-densidad, por ejemplo, llegó al valor correcto de $0{,}0772$ g/cm$^3$
-aunque al convertir 180 L multiplicó por $1000$ L/m$^3$ y luego por
-$1000$ cm$^3$/m$^3$. Esos factores dejan unidades sin cancelar. Un solo
-factor de $1000$ cm$^3$/L da el volumen correcto de $180\,000$ cm$^3$.
-Un error como este pasa inadvertido si se observa únicamente la última
-línea de la solución.
+Durante el desarrollo, una auditoría de 287 respuestas y demostraciones ya había identificado conversiones inválidas que terminaban en el número esperado. Para medir este problema en la prueba final seguimos el criterio de inspección de éxitos automáticos de SWE-Bench+~\cite{swe} y sorteamos hasta dos respuestas aceptadas por combinación de estrategia, familia y dificultad. Tres revisores examinaron los datos, la fórmula, las conversiones, la aritmética y la conclusión de las 148 respuestas. Aceptaron 42 y rechazaron 106, sin casos inciertos. Se exigió un procedimiento justificable, de modo que una respuesta que solo daba el resultado podía rechazarse aunque coincidiese con la referencia.
 
-Para averiguar con qué frecuencia ocurre algo similar en la prueba,
-seguimos el criterio de inspección de aciertos de
-SWE-Bench+~\cite{swe}. Seleccionamos al azar hasta dos respuestas aceptadas
-por combinación de estrategia, familia y dificultad, con un total de
-\auditsampled{} respuestas de Peteroa. La rúbrica de revisión examina los
-datos usados, la fórmula, las conversiones, las operaciones y la
-conclusión de cada respuesta.
-\ifnum\auditreviewed=0
-La muestra cuenta por ahora con \auditreviewed{} dictámenes humanos de
-\auditsampled{}. Por consiguiente, los porcentajes de prueba cuantifican el
-acierto en el resultado y la unidad. La proporción de esos aciertos que
-además presenta un razonamiento válido queda por determinar.
-\else
-La revisión humana abarca \auditreviewed{} de las \auditsampled{} respuestas.
-En las estrategias con revisión completa, estimamos la proporción de aciertos
-con pasos válidos ponderando cada estrato por su número de éxitos automáticos.
 \auditresults
-\fi
+
+La última columna estima, dentro de cada estrategia, la proporción de aciertos automáticos con un procedimiento válido. Para obtenerla ponderamos la fracción aceptada de cada combinación de familia y nivel por el número de aciertos automáticos que representaba. Por ejemplo, una respuesta de SFT sumó correctamente dos masas de 33,66 y 22,44 kg, pero al dividir los 56,1 kg por 0,52 m$^3$ obtuvo 107,5 kg/m$^3$ en vez de aproximadamente 107,88. La diferencia quedó dentro de la tolerancia del verificador, aunque el revisor rechazó la división. En DPO, ninguna de las ocho respuestas examinadas justificó el resultado con pasos válidos, incluso cuando el valor final era correcto.
 
 \section{Conclusiones}
 Con veinte minutos de ajuste en una H100, dedicar los primeros cinco a
@@ -453,12 +433,13 @@ híbrido del 25\,\% comenzó GRPO con un pass@1 cercano al de su estado final,
 y duplicar el tiempo inicial de SFT condujo a un resultado similar. La
 evidencia favorece, por tanto, el arranque supervisado frente al refuerzo
 directo bajo las condiciones evaluadas, sin identificar un reparto óptimo.
-Saber si la ventaja persiste con un entrenamiento más largo, con otras
+La proporción ponderada de aciertos automáticos con pasos válidos fue de 32,21\,\% en el híbrido y 28,67\,\% en GRPO. Con 34 y 36 respuestas auditadas, respectivamente, esta comparación descriptiva deja abierta la ventaja en razonamiento justificado. Saber si la ventaja persiste con un entrenamiento más largo, con otras
 semillas o al contabilizar el costo de generar las demostraciones requiere
 comparaciones adicionales. Por último, el resultado de DPO muestra por qué conviene evaluar también la generación libre, dado que una mejora en la preferencia entre
 respuestas fijas puede coexistir con un deterioro marcado al generar
 soluciones para problemas nuevos.
 
+\begingroup\small
 \begin{thebibliography}{9}
 \bibitem{grpo} Z. Shao et al. \href{https://arxiv.org/abs/2402.03300}{DeepSeekMath:
 Pushing the Limits of Mathematical Reasoning in Open Language Models}.
@@ -482,7 +463,7 @@ Fixing Failure Modes of Preference Optimisation with DPO-Positive}.
 arXiv:2402.13228, 2024.
 \bibitem{swe} R. Aleithan et al. \href{https://arxiv.org/abs/2410.06992}{SWE-Bench+:
 Enhanced Coding Benchmark for LLMs}. arXiv:2410.06992, 2024.
-\end{thebibliography}
+\end{thebibliography}\endgroup
 
 \clearpage
 \appendix
@@ -523,6 +504,15 @@ directo, por ejemplo, completó 40 pasos en la RTX y 84 en la H100. Como
 ambas ejecuciones comparten los datos y la semilla de ajuste, este
 contraste describe la repetición en otro equipo y queda abierta la
 variación entre semillas.
+
+\smallskip
+\noindent\textbf{Evolución del diseño.} Mantuvimos la pregunta de la propuesta inicial y ampliamos el entorno de tres a seis familias. Entre el 2 y el 3 de diciembre completamos los entrenamientos y la evaluación con Peteroa como equipo principal y la RTX como respaldo ante una demora. El cierre del 7 al 9 reserva CPU local para el análisis y la edición, y tiempo del equipo para revisar los PDF y grabar la presentación. El principal límite experimental es la única semilla de ajuste compartida entre equipos.
+
+\begin{center}
+\includegraphics[width=.96\columnwidth]{training-loss.pdf}
+
+{\small Pérdida por paso en la H100, sin suavizado temporal. SFT y DPO optimizan objetivos distintos y cada panel tiene su propia escala.}
+\end{center}
 
 \newpage
 \subsection*{Respuestas a un mismo problema}
