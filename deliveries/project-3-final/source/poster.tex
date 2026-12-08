@@ -58,14 +58,14 @@ pdfsubject={Póster de investigación, IIC-3694}}
 \vspace{.48cm}
 {\centering\fontsize{29}{36}\selectfont\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{.33cm}\testtable\par}
 \vspace{.45cm}
-{\notetype Pass@1 y pass@3 estiman la probabilidad (\%) de obtener al menos un acierto en uno y tres intentos. El tiempo incluye todas las fases de ajuste.\par}
+{\notetype Pass@1 y pass@3 estiman la probabilidad (\%) de obtener al menos un acierto en uno y tres intentos. En el Desafío, la base obtuvo 51,85/68,52\,\% con otras tareas, cuantización y verificación.\par}
 \end{minipage}}
 \end{minipage}
 \par\vspace{.9cm}{\color{rulegray}\rule{\linewidth}{1.4pt}}\par\vspace{.7cm}
 
 \begin{minipage}[t]{.313\linewidth}\vspace{0pt}
 \heading{Cómo se usó la GPU}
-{\bodytype En la GPU de desarrollo, cada paso de GRPO tomó 39,5 s. Fijamos veinte minutos para observar unas treinta actualizaciones y mantuvimos ese presupuesto al entrenar las cuatro estrategias en Peteroa.\par}
+{\bodytype Con TRL 0.24.0 usamos tasas de $2\times10^{-4}$ en SFT, $10^{-5}$ en GRPO (KL cero) y $5\times10^{-5}$ en DPO. Fijamos veinte minutos por estrategia tras calibrar el costo en la RTX.\par}
 \subhead{Distribución del híbrido en H100}
 {\setlength{\fboxsep}{0pt}\colorbox{teal}{\parbox[c][2.5cm][c]{.244\linewidth}{\centering\color{white}\fontsize{23}{28}\selectfont\bfseries SFT\\295,4 s}}%
 \colorbox{ucblue}{\parbox[c][2.5cm][c]{.756\linewidth}{\centering\color{white}\fontsize{23}{28}\selectfont\bfseries GRPO\\917,7 s}}\par}
@@ -100,11 +100,11 @@ Fácil & Medio & Difícil\\
 \noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
 \begin{minipage}[t]{.48\linewidth}
 {\fontsize{26}{31}\selectfont\bfseries\color{ucblue} Qué cambió al corregir la instrucción\par}
-{\notetype Con los mismos pesos, escribir la unidad solicitada y pedir punto decimal elevó los aciertos de 14 a 26 en las mismas 36 tareas de calibración.\par}
+{\notetype Precisar la unidad y el punto decimal elevó los aciertos de 14 a 26 en 36 tareas. En GRPO directo, 11 de 31 grupos difíciles fallaron sus cuatro intentos. Proponemos probar conversiones intermedias.\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{.48\linewidth}
 {\fontsize{26}{31}\selectfont\bfseries\color{ucblue} Qué acredita un acierto\par}
-{\notetype El verificador comprueba la unidad y admite un error relativo de hasta el 1\,\%. Para examinar también el razonamiento, seleccionamos al azar \auditsampled{} respuestas aceptadas. La revisión humana cubre \textbf{\auditreviewed{} de \auditsampled{}}.\par}
+{\notetype De 148 aciertos automáticos auditados, 42 mostraron pasos válidos. La proporción ponderada fue 32,21\,\% en el híbrido y 28,67\,\% en GRPO. La ventaja en razonamiento justificado sigue abierta.\par}
 \end{minipage}
 \end{minipage}}\par}
 \end{document}

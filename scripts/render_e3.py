@@ -115,6 +115,18 @@ def figures(out, scores, training_runs):
     fig.savefig(out / "test-cells.pdf")
     plt.close(fig)
 
+    loss_logs = [training_runs[name] / "steps.jsonl" for name in ("sft", "dpo")]
+    if all(path.is_file() for path in loss_logs):
+        fig, axes = plt.subplots(1, 2, figsize=(4.2, 1.85), layout="constrained")
+        for ax, method, path in zip(axes, ("SFT", "DPO"), loss_logs):
+            rows = [row for row in read_rows(path) if "loss" in row]
+            ax.scatter([row["step"] for row in rows], [row["loss"] for row in rows],
+                       s=1.5, alpha=.65, color="#006C5B")
+            ax.set(xlabel="Paso", ylabel="Pérdida", title=method)
+            ax.tick_params(labelsize=7)
+        fig.savefig(out / "training-loss.pdf")
+        plt.close(fig)
+
     grpo_routes = ("grpo", "sft-grpo", "sft-grpo-50")
     if not all((training_runs[name] / "rollouts.jsonl").exists() for name in grpo_routes):
         return
@@ -189,18 +201,17 @@ def render(root, out):
     for name in ROUTES:
         sample = read_rows(root / "audit" / f"{name}.jsonl")
         final = root / "audit-reviewed" / f"{name}.jsonl"
-        completed, total, interval = audit_stats(sample, read_rows(final) if final.exists() else sample)
+        reviewed = read_rows(final) if final.exists() else sample
+        completed, total, interval = audit_stats(sample, reviewed)
         sample_count += total
         reviewed_count += completed
         estimates = "--"
         if interval is not None:
-            estimates = "--".join(number(bound * 100) for bound in interval)
+            estimates = number(interval[0] * 100) if interval[0] == interval[1] else "--".join(number(bound * 100) for bound in interval)
         elif total:
             estimates = "Pendiente"
-        audited_rows.append([NAMES[name], f"{completed}/{total}", estimates])
-    audit = [r"\begin{center}", table(["Estrategia", "Revisados", r"Genuinos (\%)"], audited_rows), r"\end{center}",
-             ("Las proporciones se calculan por ruta cuando se completa su revisión. "
-              "Sus límites cuentan los dictámenes inciertos como rechazos o como aciertos.")]
+        audited_rows.append([NAMES[name], f"{completed}/{total}", str(sum(row["judgment"] == "keep" for row in reviewed)), estimates])
+    audit = [r"\begin{center}", table(["Estrategia", "Revisados", "Válidos", r"Válidos (\%)"], audited_rows), r"\end{center}"]
     fields = {"testtable": test_table, "leveltable": level_table,
               "validationtable": table(["Estrategia", "pass@1", "pass@3"], val_rows),
               "auditsampled": sample_count, "auditreviewed": reviewed_count,
