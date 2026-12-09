@@ -38,9 +38,7 @@ La mayor parte de la ganancia se concentró en los problemas que exigían dos
 o tres conversiones de unidades. Al permitir tres intentos, la ventaja del
 híbrido sobre GRPO directo fue de 2,95 puntos (IC de 0,45 a 5,44). Frente
 al ajuste exclusivamente supervisado, el híbrido también resolvió más problemas en tres intentos,
-mientras que en uno la diferencia fue incierta. En la optimización directa de preferencias (DPO), la mejora del
-margen entre las respuestas de cada par coexistió con un acierto de apenas
-el 2,01\,\% al generar soluciones para los problemas de prueba. La revisión humana validó el procedimiento en 42 de 148 respuestas aceptadas por el verificador, por lo que la ventaja observada en el resultado final deja abierta la comparación sobre la calidad del razonamiento.
+mientras que en uno la diferencia fue incierta. Con optimización directa de preferencias (DPO), el margen de preferencia mejoró en 10 de 12 pares de validación, aunque el modelo solo acertó en el 2,01\,\% de las respuestas de prueba. La revisión humana validó el procedimiento en 42 de 148 respuestas aceptadas por el verificador, por lo que la ventaja observada en el resultado final deja abierta la comparación sobre la calidad del razonamiento.
 \end{minipage}\end{center}\medskip}]
 
 \section{Introducción}
@@ -260,9 +258,7 @@ como corresponde a una tolerancia del 1\,\%. Rechazó asimismo la unidad
 alternativa, la escritura ambigua \verb|1,000 m/s|, dos resultados finales
 contradictorios y las respuestas de más de 4.000 caracteres. Reconoció
 \verb|\boxed{22}| acompañado de m/s, aunque una fracción en LaTeX que
-dejaba la división sin evaluar siguió siendo ininterpretable.\footnote{El
-cálculo de la recompensa requiere cargar previamente las tareas, y la
-gestión del acceso simultáneo a archivos depende de funciones de Unix.}
+dejaba la división sin evaluar siguió siendo ininterpretable.
 
 Además de comprobar qué premiaba el verificador, examinamos si GRPO recibía
 una señal que permitiera aprender. En un piloto, los cuatro intentos de
@@ -506,7 +502,7 @@ contraste describe la repetición en otro equipo y queda abierta la
 variación entre semillas.
 
 \smallskip
-\noindent\textbf{Evolución del diseño.} Mantuvimos la pregunta de la propuesta inicial y ampliamos el entorno de tres a seis familias. Entre el 2 y el 3 de diciembre completamos los entrenamientos y la evaluación con Peteroa como equipo principal y la RTX como respaldo ante una demora. El cierre del 7 al 9 reserva CPU local para el análisis y la edición, y tiempo del equipo para revisar los PDF y grabar la presentación. El principal límite experimental es la única semilla de ajuste compartida entre equipos.
+\noindent\textbf{Evolución del diseño.} Mantuvimos la pregunta de la propuesta inicial y ampliamos el entorno de tres a seis familias. Entre el 2 y el 3 de diciembre completamos los entrenamientos y la evaluación con Peteroa como equipo principal y la RTX como respaldo ante una demora. El principal límite experimental es la única semilla de ajuste compartida entre equipos.
 
 \begin{center}
 \includegraphics[width=.96\columnwidth]{training-loss.pdf}
